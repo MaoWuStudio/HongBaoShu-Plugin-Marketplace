@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "context7",
+  "order": 1,
+  "name": "Context7",
+  "summary": "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.",
+  "description": "Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.",
+  "category": "coding-dev-tools",
+  "featured": true,
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "安装后将自动挂载并引导通过浏览器完成 Context7 账号登录授权（解锁独立免费额度与私有库支持）。",
+  "examplePrompts": [
+    "用 Next.js 最新版本帮我配置路由代理",
+    "Prisma 里多对多关系怎么写最规范？",
+    "查一下 Supabase Auth 最新的 SSR 鉴权方法"
+  ],
+  "includedItems": [
+    {
+      "label": "MCP 服务",
+      "detail": "连接 Context7 官方远程文档检索服务（OAuth 授权）"
+    },
+    {
+      "label": "技能",
+      "detail": "内置 context7-mcp 检索技能，自动先解析库版本再拉取对应文档片段"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "resolve-library-id",
+      "summary": "按库名称或框架名解析并匹配对应的 Context7 兼容库标识与可用版本。",
+      "example": "Input:  \"next.js\"\nOutput: { id: \"/vercel/next.js\", versions: [\"v16.x\", \"v15.x\", ...] }"
+    },
+    {
+      "name": "query-docs",
+      "summary": "按问题相关性从指定版本官方文档中抽取最新 API 说明与可运行代码示例。",
+      "example": "Input:  { libraryId: \"/vercel/next.js\", query: \"app router proxy\" }\nOutput: 对应版本的官方文档片段与代码示例"
+    }
+  ],
+  "author": "Upstash",
+  "homepageUrl": "https://context7.com",
+  "repositoryUrl": "https://github.com/upstash/context7",
+  "source": {
+    "kind": "github",
+    "repository": "upstash/context7",
+    "subdirectory": "plugins/agent-plugins/context7"
+  },
+  "packageIds": [
+    "context7"
+  ],
+  "iconGlyph": "context7",
+  "iconAccent": "#059669",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Automatically mounts after installation and guides you through Context7 account sign-in in your browser (unlocks dedicated free quota and private library support).",
+      "examplePrompts": [
+        "Help me configure route proxying using the latest version of Next.js",
+        "What is the most idiomatic way to model a many-to-many relation in Prisma?",
+        "Look up the latest SSR authentication approach in Supabase Auth"
+      ],
+      "includedItems": [
+        {
+          "label": "MCP Service",
+          "detail": "Connect to the official remote Context7 documentation search service (OAuth authorization)"
+        },
+        {
+          "label": "Skill",
+          "detail": "Includes the built-in context7-mcp lookup skill to resolve library versions before fetching matching documentation snippets"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "resolve-library-id",
+          "summary": "Resolve and match Context7-compatible library IDs and available versions by library or framework name.",
+          "example": "Input:  \"next.js\"\nOutput: { id: \"/vercel/next.js\", versions: [\"v16.x\", \"v15.x\", ...] }"
+        },
+        {
+          "name": "query-docs",
+          "summary": "Extract up-to-date API references and runnable code examples from version-specific official documentation by query relevance.",
+          "example": "Input:  { libraryId: \"/vercel/next.js\", query: \"app router proxy\" }\nOutput: Official documentation snippets and code examples for the matching version"
+        }
+      ]
+    }
+  }
+}

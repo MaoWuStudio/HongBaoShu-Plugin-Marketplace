@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "android-skills",
+  "order": 22,
+  "name": "Android Skills",
+  "summary": "Google's official Android skills for agentic Android development.",
+  "description": "Android skills are Google's official dedicated repository of AI-optimized, modular instructions and resources, to help LLMs better understand and execute specific patterns that follow the best practices and guidance on Android development.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "即装即用",
+  "prerequisiteNote": "纯本地技能库，安装后按开发任务自动按需激活，无需账号登录。",
+  "examplePrompts": [
+    "帮我审计这个 Jetpack Compose 页面的重组性能与状态提升问题",
+    "按官方迁移指南把这个项目升级到 AGP 9 并处理不兼容配置",
+    "分析这份 ANR 堆栈和 R8 混淆规则，给出最小修复方案"
+  ],
+  "includedItems": [
+    {
+      "label": "40+ 官方 Android 技能",
+      "detail": "涵盖 Jetpack Compose、Navigation 3、AGP 9、CameraX、R8/ANR 性能、安全、Play 与多端形态"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Jetpack Compose & Navigation 3",
+      "summary": "按官方推荐范式实现自适应界面、XML 迁移、性能调优与现代导航架构。"
+    },
+    {
+      "name": "Build, Performance & Security Audits",
+      "summary": "辅助完成 AGP 升级、R8 缩减分析、ANR 排障以及 Intent/JNI/权限安全核查。"
+    }
+  ],
+  "author": "Google / Android",
+  "homepageUrl": "https://developer.android.com",
+  "repositoryUrl": "https://github.com/android/skills",
+  "source": {
+    "kind": "github",
+    "repository": "android/skills"
+  },
+  "packageIds": [
+    "android-skills"
+  ],
+  "iconGlyph": "android",
+  "iconAccent": "#3DDC84",
+  "i18n": {
+    "en-US": {
+      "authBadge": "Ready Out of the Box",
+      "prerequisiteNote": "Purely local skill library activated automatically by development task with no account sign-in required.",
+      "examplePrompts": [
+        "Audit recomposition performance and state hoisting in this Jetpack Compose screen",
+        "Upgrade this project to AGP 9 following official migration guidance and resolve incompatible settings",
+        "Analyze this ANR stack trace and R8 ProGuard rules and propose a minimal fix"
+      ],
+      "includedItems": [
+        {
+          "label": "40+ Official Android Skills",
+          "detail": "Covers Jetpack Compose, Navigation 3, AGP 9, CameraX, R8/ANR performance, security, Play billing, and form factors"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Jetpack Compose & Navigation 3",
+          "summary": "Implement adaptive layouts, XML migrations, performance tuning, and modern navigation using official patterns."
+        },
+        {
+          "name": "Build, Performance & Security Audits",
+          "summary": "Assist with AGP upgrades, R8 shrinking analysis, ANR debugging, and Intent/JNI/permission security audits."
+        }
+      ]
+    }
+  }
+}

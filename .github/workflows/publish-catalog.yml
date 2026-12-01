@@ -1,0 +1,59 @@
+name: Publish Static Marketplace Catalog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-marketplace-catalog
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate entries and run tests
+        run: |
+          npm run validate
+          npm run test
+
+      - name: Build static catalog bundle
+        env:
+          MARKETPLACE_BASE_URL: ${{ vars.MARKETPLACE_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: npm run build
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marketplace-catalog-dist
+          path: dist/
+          retention-days: 30
+
+      - name: Publish dist to orphan branch catalog-dist
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse --short HEAD)"
+          WORK_DIR="$(mktemp -d)"
+          cp -a dist/. "$WORK_DIR/"
+          cd "$WORK_DIR"
+          git init -b catalog-dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(catalog): publish static catalog from ${SOURCE_SHA}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin catalog-dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

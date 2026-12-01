@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "stripe",
+  "order": 30,
+  "name": "Stripe",
+  "summary": "Official Stripe development plugin with integration skills and the Stripe MCP server.",
+  "description": "Official Stripe development plugin providing payment, billing, and webhook integration skills alongside the Stripe remote MCP server.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "连接远程 Stripe MCP 时将引导完成 Stripe OAuth 授权。",
+  "examplePrompts": [
+    "帮我接入 Stripe Checkout 订阅计费并处理续费与取消 Webhook",
+    "核对这段 Webhook 验签和幂等重试逻辑有没有隐患",
+    "帮我把旧版 Charges API 平滑迁移到 PaymentIntents"
+  ],
+  "includedItems": [
+    {
+      "label": "远程 MCP 服务",
+      "detail": "连接 mcp.stripe.com 检索最新计费 API 文档并查看测试环境对象"
+    },
+    {
+      "label": "官方集成技能",
+      "detail": "涵盖 Checkout、订阅生命周期、Webhook 验签与 API 版本升级实践"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Stripe Docs & API Search",
+      "summary": "查询当前 API 版本的支付、订阅、发票和 Connect 集成规范。"
+    },
+    {
+      "name": "Testmode Objects Inspection",
+      "summary": "辅助核对测试环境中的客户、价格方案、支付意图与事件流水。"
+    }
+  ],
+  "author": "Stripe",
+  "homepageUrl": "https://docs.stripe.com",
+  "repositoryUrl": "https://github.com/stripe/ai",
+  "source": {
+    "kind": "github",
+    "repository": "stripe/ai",
+    "subdirectory": "providers/claude/plugin"
+  },
+  "packageIds": [
+    "stripe"
+  ],
+  "iconGlyph": "stripe",
+  "iconAccent": "#6366F1",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Connecting to the remote Stripe MCP guides you through Stripe OAuth authorization.",
+      "examplePrompts": [
+        "Integrate Stripe Checkout subscription billing and handle renewal and cancellation webhooks",
+        "Review this webhook signature verification and idempotent retry logic for edge cases",
+        "Migrate legacy Charges API calls cleanly to PaymentIntents"
+      ],
+      "includedItems": [
+        {
+          "label": "Remote MCP Service",
+          "detail": "Connects to mcp.stripe.com to search current billing API docs and inspect test-mode objects"
+        },
+        {
+          "label": "Official Integration Skills",
+          "detail": "Covers Checkout, subscription lifecycles, webhook signature verification, and API version upgrades"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Stripe Docs & API Search",
+          "summary": "Look up payment, subscription, invoice, and Connect integration patterns for the current API version."
+        },
+        {
+          "name": "Testmode Objects Inspection",
+          "summary": "Inspect customers, prices, PaymentIntents, and event streams in your test environment."
+        }
+      ]
+    }
+  }
+}

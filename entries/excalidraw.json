@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw",
+  "order": 8,
+  "name": "Excalidraw",
+  "summary": "Draw hand-drawn architecture diagrams, flowcharts, and shareable sketches via the official Excalidraw MCP server.",
+  "description": "Connect to Excalidraw's official hosted remote MCP server (https://mcp.excalidraw.com/mcp) to render hand-drawn system diagrams and flowcharts, save editable checkpoints, and export shareable Excalidraw links with zero authentication required.",
+  "category": "creative",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "官方免登录远程 MCP 服务，添加后直接连接 https://mcp.excalidraw.com/mcp，无需账号即可生成手绘风架构图与可分享的 Excalidraw 链接。",
+  "examplePrompts": [
+    "用 Excalidraw 画一张当前项目的多进程 IPC 与工具调用架构图并导出分享链接",
+    "把这套用户注册和支付回调状态机画成手绘风流程图",
+    "帮我画一张前后端部署拓扑草图，标注数据库、缓存与网关边界"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.excalidraw.com/mcp，免登录绘制手绘风架构图并导出可编辑分享链接"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "create_view / read_me",
+      "summary": "按官方元素规范生成手绘风架构图、流程图与组件草图并支持实时渲染。"
+    },
+    {
+      "name": "export_to_excalidraw",
+      "summary": "将生成的 Excalidraw 场景上传至 excalidraw.com 并返回可直接打开编辑的分享链接。"
+    }
+  ],
+  "author": "Excalidraw",
+  "homepageUrl": "https://excalidraw.com",
+  "repositoryUrl": "https://github.com/excalidraw/excalidraw-mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "excalidraw",
+    "name": "Excalidraw",
+    "url": "https://mcp.excalidraw.com/mcp"
+  },
+  "packageIds": [
+    "excalidraw"
+  ],
+  "iconGlyph": "excalidraw",
+  "iconAccent": "#6965DB",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Official zero-auth remote MCP service. Connects directly to https://mcp.excalidraw.com/mcp with no account required to generate hand-drawn diagrams and shareable Excalidraw links.",
+      "examplePrompts": [
+        "Draw a multi-process IPC and tool-invocation architecture diagram for this project in Excalidraw and export a shareable link",
+        "Turn this user registration and payment-callback state machine into a hand-drawn flowchart",
+        "Sketch a frontend/backend deployment topology marking database, cache, and gateway boundaries"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.excalidraw.com/mcp to draw hand-drawn architecture diagrams and export editable share links without sign-in"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "create_view / read_me",
+          "summary": "Generate hand-drawn architecture diagrams, flowcharts, and component sketches with live rendering."
+        },
+        {
+          "name": "export_to_excalidraw",
+          "summary": "Upload generated Excalidraw scenes to excalidraw.com and return ready-to-edit shareable links."
+        }
+      ]
+    }
+  }
+}

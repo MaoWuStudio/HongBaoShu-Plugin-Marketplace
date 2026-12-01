@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "airtable",
+  "order": 38,
+  "name": "Airtable",
+  "summary": "Query bases, create or update structured table records, and inspect schemas via the official Airtable MCP server.",
+  "description": "Connect to Airtable's official remote MCP server (https://mcp.airtable.com/mcp) with browser OAuth sign-in to explore workspaces and bases, query or update records, manage schemas, and collaborate on structured operational tables.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Airtable 官方远程 MCP 端点（https://mcp.airtable.com/mcp）并引导通过浏览器完成 Airtable 账号与目标 Base 范围授权。",
+  "examplePrompts": [
+    "列出我授权的 Airtable Bases，查看产品需求表的字段结构与高优先级条目",
+    "把这份客户反馈汇总整理成结构化记录写入对应的 Airtable 数据表",
+    "筛选本周状态为 Blocked 的任务记录并按负责人分组汇报"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.airtable.com/mcp（OAuth 授权），读写 Airtable 多维表格、字段结构与记录评论"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Bases & Schema Discovery",
+      "summary": "列出授权工作区下的 Base、数据表与字段类型定义，准确对齐数据结构。"
+    },
+    {
+      "name": "Records Query & Mutation",
+      "summary": "按条件检索、批量新增或更新结构化记录与关联评论。"
+    }
+  ],
+  "author": "Airtable",
+  "homepageUrl": "https://airtable.com",
+  "repositoryUrl": "https://support.airtable.com/docs/airtable-mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "airtable",
+    "name": "Airtable",
+    "url": "https://mcp.airtable.com/mcp"
+  },
+  "packageIds": [
+    "airtable"
+  ],
+  "iconGlyph": "airtable",
+  "iconAccent": "#18BFFF",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Airtable remote MCP endpoint (https://mcp.airtable.com/mcp) and guides you through browser OAuth and Base scope authorization.",
+      "examplePrompts": [
+        "List my authorized Airtable Bases and inspect the schema and high-priority rows of the product roadmap table",
+        "Turn this customer feedback summary into structured records in the corresponding Airtable table",
+        "Filter Blocked tasks for this week and group the report by owner"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.airtable.com/mcp (OAuth) to read and write Airtable bases, schemas, and record comments"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Bases & Schema Discovery",
+          "summary": "List authorized Bases, tables, and field definitions to align structured schemas accurately."
+        },
+        {
+          "name": "Records Query & Mutation",
+          "summary": "Filter, batch-insert, or update structured records and linked comments."
+        }
+      ]
+    }
+  }
+}

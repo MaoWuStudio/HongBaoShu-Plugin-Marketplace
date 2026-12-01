@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "superpowers",
+  "order": 13,
+  "name": "Superpowers",
+  "summary": "Planning, TDD, debugging, and delivery workflows for coding agents.",
+  "description": "An agentic skills framework & software development methodology that works: planning, TDD, systematic debugging, parallel execution, code review, and collaboration workflows.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "即装即用",
+  "prerequisiteNote": "纯本地工程方法论技能包，安装后自动启用，无需账号登录，适用于任意编程语言与项目类型。",
+  "examplePrompts": [
+    "我有个新功能想法，先按 Superpowers 帮我做头脑风暴并输出分步设计文档",
+    "用系统化调试流程定位这个偶发竞态 Bug 的根因并补上回归单测",
+    "用 TDD 方式先写失败测试，再一步步实现这个模块并做代码审查"
+  ],
+  "includedItems": [
+    {
+      "label": "核心软件工程技能集",
+      "detail": "内置头脑风暴、方案拆解、测试驱动开发（TDD）、系统化排障与代码审查工作流"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Brainstorming & Writing Plans",
+      "summary": "先厘清约束与边界，再拆出可验证、低风险的增量实施计划。"
+    },
+    {
+      "name": "TDD & Systematic Debugging",
+      "summary": "严格遵循复现、假设验证、最小修复与测试闭环，减少盲改与返工。"
+    }
+  ],
+  "author": "Jesse Vincent",
+  "homepageUrl": "https://github.com/obra/superpowers",
+  "repositoryUrl": "https://github.com/obra/superpowers",
+  "source": {
+    "kind": "github",
+    "repository": "obra/superpowers"
+  },
+  "packageIds": [
+    "superpowers"
+  ],
+  "iconGlyph": "superpowers",
+  "iconAccent": "#F59E0B",
+  "i18n": {
+    "en-US": {
+      "authBadge": "Ready Out of the Box",
+      "prerequisiteNote": "Purely local engineering methodology skill pack. Enabled automatically after installation with no account required, suitable for any language or project.",
+      "examplePrompts": [
+        "Brainstorm my new feature idea with Superpowers first and produce a step-by-step design doc",
+        "Use systematic debugging to find the root cause of this flaky race condition and add a regression unit test",
+        "Use TDD to write failing tests first, implement this module step by step, and run a code review"
+      ],
+      "includedItems": [
+        {
+          "label": "Core Software Engineering Skills",
+          "detail": "Built-in brainstorming, plan decomposition, test-driven development (TDD), systematic debugging, and code review workflows"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Brainstorming & Writing Plans",
+          "summary": "Clarify constraints and boundaries upfront before breaking work into verifiable, low-risk increments."
+        },
+        {
+          "name": "TDD & Systematic Debugging",
+          "summary": "Follow reproduction, hypothesis testing, minimal fixes, and test verification to eliminate guesswork."
+        }
+      ]
+    }
+  }
+}

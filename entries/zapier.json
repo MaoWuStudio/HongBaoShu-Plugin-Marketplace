@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "zapier",
+  "order": 39,
+  "name": "Zapier",
+  "summary": "Connect to 8,000+ apps and 30,000+ automated actions (Gmail, Slack, Calendar, CRMs, and more) via Zapier MCP.",
+  "description": "Connect to Zapier's official remote MCP server (https://mcp.zapier.com/api/v1/connect) with browser OAuth sign-in to expose your curated Zapier actions across Gmail, Slack, Google Calendar, HubSpot, Salesforce, and thousands of SaaS apps.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Zapier 官方远程 MCP 端点（https://mcp.zapier.com/api/v1/connect）并引导通过浏览器完成 Zapier OAuth 授权；在 mcp.zapier.com 勾选要开放给 AI 的应用动作即可。",
+  "examplePrompts": [
+    "通过 Zapier 查看我今天未读的重要邮件并把关键待办同步到任务列表",
+    "把这份版本发布公告通过 Zapier 转发到指定 Slack 频道并更新 CRM 备注",
+    "检查我在 Zapier MCP 里已启用的自动化动作，帮我串起一条跨应用工作流"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 桥接服务",
+      "detail": "直连 https://mcp.zapier.com/api/v1/connect（OAuth 授权），按需调用你在 Zapier 开放的跨应用动作"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Cross-App Actions Bridge",
+      "summary": "统一调用在 Zapier 授权开放的 8,000+ 外部应用动作（邮件、日历、Slack、CRM 等）。"
+    },
+    {
+      "name": "Scoped Tool Governance",
+      "summary": "可在 Zapier 控制台精细控制每个应用的读写动作开关，按需授权更安全。"
+    }
+  ],
+  "author": "Zapier",
+  "homepageUrl": "https://zapier.com/mcp",
+  "repositoryUrl": "https://mcp.zapier.com",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "zapier",
+    "name": "Zapier",
+    "url": "https://mcp.zapier.com/api/v1/connect"
+  },
+  "packageIds": [
+    "zapier"
+  ],
+  "iconGlyph": "zapier",
+  "iconAccent": "#FF4F00",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Zapier remote MCP endpoint (https://mcp.zapier.com/api/v1/connect) with browser OAuth; select which app actions to expose to AI at mcp.zapier.com.",
+      "examplePrompts": [
+        "Check my unread priority emails today via Zapier and sync key action items to my task list",
+        "Post this release announcement to the target Slack channel via Zapier and update CRM notes",
+        "Inspect the automation actions enabled in my Zapier MCP and chain a cross-app workflow"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Bridge",
+          "detail": "Connects directly to https://mcp.zapier.com/api/v1/connect (OAuth) to invoke cross-app actions you enable in Zapier"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Cross-App Actions Bridge",
+          "summary": "Invoke 8,000+ external app actions (email, calendar, Slack, CRM, and more) authorized in Zapier."
+        },
+        {
+          "name": "Scoped Tool Governance",
+          "summary": "Toggle individual read/write app actions in the Zapier console for fine-grained least-privilege control."
+        }
+      ]
+    }
+  }
+}

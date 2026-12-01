@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "atlassian",
+  "order": 35,
+  "name": "Atlassian",
+  "summary": "Access Jira issues and Confluence pages directly via the official Atlassian Rovo MCP server.",
+  "description": "Connect to Atlassian's official remote MCP server (https://mcp.atlassian.com/v1/mcp) to search and summarize Jira issues and Confluence docs, create or update tickets, and link engineering context with team knowledge.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Atlassian 官方远程 MCP 端点并通过浏览器完成 Atlassian 账号 OAuth 授权。",
+  "examplePrompts": [
+    "列出当前 Sprint 里分配给我的未关闭 Jira Issue 并按优先级汇总",
+    "在 Confluence 里搜索认证模块的设计文档，对照当前代码核对实现细节",
+    "根据本次修复内容生成一份 Jira 缺陷单评论并更新对应状态"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.atlassian.com/v1/mcp，读写授权站点内的 Jira 与 Confluence 内容"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Jira Issues & Sprint Triage",
+      "summary": "使用 JQL 或关键词搜索任务与缺陷单，创建子任务并同步开发进展。"
+    },
+    {
+      "name": "Confluence Search & Docs",
+      "summary": "检索并读取团队 PRD、技术方案与运行手册，辅助编码与评审。"
+    }
+  ],
+  "author": "Atlassian",
+  "homepageUrl": "https://www.atlassian.com",
+  "repositoryUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "atlassian",
+    "name": "Atlassian",
+    "url": "https://mcp.atlassian.com/v1/mcp"
+  },
+  "packageIds": [
+    "atlassian"
+  ],
+  "iconGlyph": "atlassian",
+  "iconAccent": "#0052CC",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Atlassian remote MCP endpoint and completes Atlassian account OAuth in your browser.",
+      "examplePrompts": [
+        "List open Jira issues assigned to me in the current Sprint grouped by priority",
+        "Search Confluence for the auth module design doc and verify implementation details against current code",
+        "Draft a Jira bug comment summarizing this fix and update the issue status"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.atlassian.com/v1/mcp to read and write Jira and Confluence content on authorized sites"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Jira Issues & Sprint Triage",
+          "summary": "Search tasks and bugs with JQL or keywords, create subtasks, and sync development progress."
+        },
+        {
+          "name": "Confluence Search & Docs",
+          "summary": "Search and read team PRDs, technical specs, and runbooks to ground implementation and code reviews."
+        }
+      ]
+    }
+  }
+}

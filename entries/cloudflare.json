@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "cloudflare",
+  "order": 23,
+  "name": "Cloudflare",
+  "summary": "Build, test, and deploy applications on Cloudflare with platform guidance Skills and the Cloudflare MCP server.",
+  "description": "Official Cloudflare skills and tools for building, reviewing, and operating applications on the Cloudflare developer platform.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "包内开发技能安装即生效；调用远程账户资源管理时将通过浏览器完成 Cloudflare OAuth 授权。",
+  "examplePrompts": [
+    "帮我设计一个带 D1 数据库和 KV 缓存的 Cloudflare Worker API",
+    "查看我账号下最近一次 Workers 部署的报错日志",
+    "用 Durable Objects 写一个支持 WebSocket 断线重连的房间状态管理"
+  ],
+  "includedItems": [
+    {
+      "label": "远程 MCP 服务",
+      "detail": "连接 Cloudflare 官方托管 MCP，查询账号下 Workers、D1、R2 与部署状态"
+    },
+    {
+      "label": "官方开发技能",
+      "detail": "覆盖 Workers、Durable Objects、D1、KV、Queues 与 Agents 最佳实践"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Workers & Deployments",
+      "summary": "列出与检查边缘服务、路由配置、实时日志及最近构建部署状态。"
+    },
+    {
+      "name": "D1 / KV / R2 Storage",
+      "summary": "辅助编写迁移脚本、检查绑定配置并排查边缘存储读写异常。"
+    }
+  ],
+  "author": "Cloudflare",
+  "homepageUrl": "https://developers.cloudflare.com/",
+  "repositoryUrl": "https://github.com/cloudflare/skills",
+  "source": {
+    "kind": "github",
+    "repository": "cloudflare/skills"
+  },
+  "packageIds": [
+    "cloudflare"
+  ],
+  "iconGlyph": "cloudflare",
+  "iconAccent": "#EA580C",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Bundled developer skills activate immediately; managing remote account resources prompts Cloudflare OAuth in your browser.",
+      "examplePrompts": [
+        "Design a Cloudflare Worker API backed by a D1 database and KV cache",
+        "Check error logs from the most recent Workers deployment in my account",
+        "Write room state management with WebSocket reconnection support using Durable Objects"
+      ],
+      "includedItems": [
+        {
+          "label": "Remote MCP Service",
+          "detail": "Connects to Cloudflare's official hosted MCP to inspect Workers, D1, R2, and deployment status"
+        },
+        {
+          "label": "Official Developer Skills",
+          "detail": "Covers Workers, Durable Objects, D1, KV, Queues, and Agents best practices"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Workers & Deployments",
+          "summary": "List and inspect edge services, route bindings, live logs, and recent deployment status."
+        },
+        {
+          "name": "D1 / KV / R2 Storage",
+          "summary": "Assist with authoring migration scripts, verifying bindings, and troubleshooting edge storage I/O."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "notion",
+  "order": 37,
+  "name": "Notion",
+  "summary": "Notion Skills and Notion MCP server for searching and updating workspace pages and databases.",
+  "description": "Official Notion Skills and Notion MCP server to search workspace knowledge, read pages, and create or update structured Notion databases.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "访问工作区页面前需在浏览器中完成 Notion 账号及页面范围授权。",
+  "examplePrompts": [
+    "在我的 Notion 知识库里搜一下上周的产品评审纪要并总结待办",
+    "读取这份技术方案文档，对照当前代码检查还有哪些未实现项",
+    "把今天完成的接口变更整理成结构化条目写入 Notion 数据库"
+  ],
+  "includedItems": [
+    {
+      "label": "远程 MCP 服务",
+      "detail": "检索授权范围内的 Notion 页面、块内容与结构化数据库条目"
+    },
+    {
+      "label": "知识库协同技能",
+      "detail": "内置文档检索、会议纪要整理与数据库规范写入流程"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Workspace Search & Read",
+      "summary": "跨页面与数据库检索方案文档、会议记录与团队规范，读取完整结构内容。"
+    },
+    {
+      "name": "Page & Database Updates",
+      "summary": "按既有模板创建或追加页面、更新数据库属性与任务记录。"
+    }
+  ],
+  "author": "Notion Labs",
+  "homepageUrl": "https://www.notion.so",
+  "repositoryUrl": "https://github.com/makenotion/claude-code-notion-plugin",
+  "source": {
+    "kind": "github",
+    "repository": "makenotion/claude-code-notion-plugin"
+  },
+  "packageIds": [
+    "notion",
+    "Notion"
+  ],
+  "iconGlyph": "notion",
+  "iconAccent": "#3F3F46",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Complete Notion account and page-scope authorization in your browser before accessing workspace pages.",
+      "examplePrompts": [
+        "Search my Notion workspace for last week's product review notes and summarize action items",
+        "Read this technical spec in Notion and check which items remain unimplemented in our codebase",
+        "Record today's API changes as structured entries in our Notion database"
+      ],
+      "includedItems": [
+        {
+          "label": "Remote MCP Service",
+          "detail": "Search and read authorized Notion pages, block trees, and structured database entries"
+        },
+        {
+          "label": "Knowledge Base Collaboration Skills",
+          "detail": "Built-in workflows for doc lookup, meeting-note synthesis, and structured database writes"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Workspace Search & Read",
+          "summary": "Search specs, meeting notes, and team conventions across pages and databases with full block structure."
+        },
+        {
+          "name": "Page & Database Updates",
+          "summary": "Create or append pages from templates and update database properties and task trackers."
+        }
+      ]
+    }
+  }
+}

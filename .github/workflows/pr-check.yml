@@ -1,0 +1,29 @@
+name: PR Marketplace Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate marketplace entries
+        run: npm run validate
+
+      - name: Run marketplace unit tests
+        run: npm run test
+
+      - name: Dry-run catalog build
+        run: npm run build

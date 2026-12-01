@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "gemini-api",
+  "order": 14,
+  "name": "Gemini API",
+  "summary": "A library of skills for the Gemini API, SDK and model interactions.",
+  "description": "A library of skills for the Gemini API, SDK and model interactions, paired with the official Gemini API Docs MCP server.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "即装即用",
+  "prerequisiteNote": "安装后自动启用官方 Gemini API 技能并挂载远程文档 MCP，无需账号登录；调用 Gemini 模型接口时在业务代码中配置自己的 API Key 即可。",
+  "examplePrompts": [
+    "用最新 Interactions API 写一个带状态的多轮对话脚本",
+    "基于 Gemini Live API 实现低延迟实时语音与异步工具调用",
+    "帮我把旧版 @google/generative-ai 代码平滑迁移到最新 @google/genai SDK"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程文档 MCP",
+      "detail": "直连 gemini-api-docs-mcp.dev 实时检索最新 Gemini API 与 SDK 官方文档"
+    },
+    {
+      "label": "官方开发技能集",
+      "detail": "覆盖 gemini-api-dev、gemini-live-api-dev 与多模态/视频/语音生成最佳实践"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "gemini_search_docs",
+      "summary": "按语言与作用域实时检索 Google Gemini API 与官方 SDK 最新文档和代码示例。",
+      "example": "Input:  { query: \"Interactions API streaming\", language: \"typescript\", scope: \"sdk\" }\nOutput: 当前官方 SDK 的接口签名与可运行示例"
+    },
+    {
+      "name": "gemini_get_doc",
+      "summary": "按文档片段 ID 拉取完整官方文档正文，避免旧版训练数据与废弃接口幻觉。"
+    }
+  ],
+  "author": "Google",
+  "homepageUrl": "https://ai.google.dev/gemini-api/docs",
+  "repositoryUrl": "https://github.com/google-gemini/gemini-skills",
+  "source": {
+    "kind": "github",
+    "repository": "google-gemini/gemini-skills"
+  },
+  "packageIds": [
+    "gemini-skills",
+    "gemini-api"
+  ],
+  "companionMcp": [
+    {
+      "kind": "mcp-http",
+      "serverKey": "gemini-api-docs",
+      "name": "Gemini API Docs",
+      "url": "https://gemini-api-docs-mcp.dev"
+    }
+  ],
+  "iconGlyph": "gemini",
+  "iconAccent": "#3186FF",
+  "i18n": {
+    "en-US": {
+      "authBadge": "Ready Out of the Box",
+      "prerequisiteNote": "Automatically enables official Gemini API skills and mounts the remote docs MCP with no sign-in required; configure your own API key in application code when calling Gemini models.",
+      "examplePrompts": [
+        "Write a stateful multi-turn conversation script using the latest Interactions API",
+        "Build low-latency real-time voice streaming and async tool calling with the Gemini Live API",
+        "Migrate legacy @google/generative-ai code cleanly to the latest @google/genai SDK"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote Docs MCP",
+          "detail": "Connects directly to gemini-api-docs-mcp.dev for live lookup of current Gemini API and SDK documentation"
+        },
+        {
+          "label": "Official Developer Skills",
+          "detail": "Covers gemini-api-dev, gemini-live-api-dev, and multimodal/video/speech generation best practices"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "gemini_search_docs",
+          "summary": "Search up-to-date Google Gemini API and official SDK documentation and examples by language and scope.",
+          "example": "Input:  { query: \"Interactions API streaming\", language: \"typescript\", scope: \"sdk\" }\nOutput: Current official SDK signatures and runnable examples"
+        },
+        {
+          "name": "gemini_get_doc",
+          "summary": "Fetch full official documentation pages by chunk ID to prevent stale training data and deprecated API hallucinations."
+        }
+      ]
+    }
+  }
+}

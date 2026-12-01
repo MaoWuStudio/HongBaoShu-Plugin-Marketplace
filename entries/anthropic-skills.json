@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "anthropic-skills",
+  "order": 34,
+  "name": "Anthropic Skills",
+  "summary": "Official Apache-2.0 Agent Skills from Anthropic for PDF/Word/PPT/Excel document processing, frontend design, and web testing.",
+  "description": "Anthropic's official open-source Agent Skills repository (anthropics/skills, Apache 2.0) bundling production document workflows (PDF, DOCX, PPTX, XLSX), frontend design craft, doc co-authoring, MCP server building, and webapp testing.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "即装即用",
+  "prerequisiteNote": "官方 Apache-2.0 开源技能合集，安装后按任务自动按需激活，无需账号登录。文档生成与编辑技能（PDF/DOCX/PPTX/XLSX）在执行格式转换脚本时依赖本机 Python 或 Node.js 环境。",
+  "examplePrompts": [
+    "帮我把这份 Markdown 方案整理成排版精致的 Word (.docx) 或 PowerPoint (.pptx) 汇报文档",
+    "提取这份 PDF 里的表格数据并生成带公式汇总的 Excel (.xlsx) 工作簿",
+    "按 frontend-design 技能重做这个落地页，去掉模板感并建立鲜明的视觉层次"
+  ],
+  "includedItems": [
+    {
+      "label": "办公文档处理技能套件",
+      "detail": "内置 PDF、Word (.docx)、PowerPoint (.pptx) 与 Excel (.xlsx) 的创建、解析、排版与校验流程"
+    },
+    {
+      "label": "前端设计与工程技能集",
+      "detail": "涵盖 frontend-design、doc-coauthoring、canvas-design、mcp-builder 与 webapp-testing 等官方技能"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "docx / pdf / pptx / xlsx",
+      "summary": "系统化生成、编辑、提取表格与表单，并核查 Office 与 PDF 文档的排版质量。"
+    },
+    {
+      "name": "frontend-design & webapp-testing",
+      "summary": "提升前端界面设计辨识度与排版质感，并配合自动化脚本验收交互细节。"
+    }
+  ],
+  "author": "Anthropic",
+  "homepageUrl": "https://agentskills.io",
+  "repositoryUrl": "https://github.com/anthropics/skills",
+  "source": {
+    "kind": "github",
+    "repository": "anthropics/skills"
+  },
+  "packageIds": [
+    "anthropics.skills",
+    "anthropic-skills",
+    "anthropic-agent-skills"
+  ],
+  "iconGlyph": "anthropic",
+  "iconAccent": "#D97757",
+  "i18n": {
+    "en-US": {
+      "authBadge": "Ready Out of the Box",
+      "prerequisiteNote": "Official Apache-2.0 open-source skill collection activated automatically by task with no sign-in required. Document generation and conversion scripts (PDF/DOCX/PPTX/XLSX) use your local Python or Node.js runtime.",
+      "examplePrompts": [
+        "Turn this Markdown proposal into a polished Word (.docx) or PowerPoint (.pptx) presentation",
+        "Extract tabular data from this PDF into an Excel (.xlsx) workbook with summary formulas",
+        "Redesign this landing page with the frontend-design skill to remove boilerplate styling and establish strong visual hierarchy"
+      ],
+      "includedItems": [
+        {
+          "label": "Office Document Skill Suite",
+          "detail": "Built-in creation, parsing, layout, and validation workflows for PDF, Word (.docx), PowerPoint (.pptx), and Excel (.xlsx)"
+        },
+        {
+          "label": "Frontend Design & Engineering Skills",
+          "detail": "Includes official frontend-design, doc-coauthoring, canvas-design, mcp-builder, and webapp-testing skills"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "docx / pdf / pptx / xlsx",
+          "summary": "Systematically generate, edit, extract tables and forms, and verify visual formatting across Office and PDF files."
+        },
+        {
+          "name": "frontend-design & webapp-testing",
+          "summary": "Elevate frontend visual craft and typography while verifying interactive behavior with automation scripts."
+        }
+      ]
+    }
+  }
+}

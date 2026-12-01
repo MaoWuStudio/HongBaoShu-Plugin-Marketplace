@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "microsoft-learn",
+  "order": 16,
+  "name": "Microsoft Learn",
+  "summary": "Search official Microsoft & Azure documentation, verified code samples, and full guides via the Microsoft Learn MCP server.",
+  "description": "Connect to Microsoft's official public remote MCP server (https://learn.microsoft.com/api/mcp) to search Azure, TypeScript, .NET, VS Code, PowerShell, and Windows documentation and pull official code samples with zero authentication required.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "微软官方免登录远程 MCP 服务，添加后直接连接 https://learn.microsoft.com/api/mcp，可实时检索最新 Azure、.NET、TypeScript、VS Code 与 Windows 官方文档。",
+  "examplePrompts": [
+    "查一下 Azure Container Apps 最新的自动扩缩容配置与 CLI 部署示例",
+    "搜索 Microsoft Learn 上关于 Windows AppContainer 沙箱权限模型的官方文档",
+    "帮我拉取最新 .NET / TypeScript SDK 的官方认证与流式调用代码示例"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程文档 MCP",
+      "detail": "直连 https://learn.microsoft.com/api/mcp，免登录检索微软与 Azure 官方文档及代码示例"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "microsoft_docs_search / microsoft_docs_fetch",
+      "summary": "按主题检索微软与 Azure 官方文档块，并拉取完整 Markdown 原文。"
+    },
+    {
+      "name": "microsoft_code_sample_search",
+      "summary": "按编程语言筛选官方 SDK、CLI 与云服务的最新可运行代码示例。"
+    }
+  ],
+  "author": "Microsoft",
+  "homepageUrl": "https://learn.microsoft.com",
+  "repositoryUrl": "https://github.com/MicrosoftDocs/mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "microsoft-learn",
+    "name": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/api/mcp"
+  },
+  "packageIds": [
+    "microsoft-learn"
+  ],
+  "iconGlyph": "microsoft",
+  "iconAccent": "#00A4EF",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Official Microsoft zero-auth remote MCP service. Connects directly to https://learn.microsoft.com/api/mcp for live Azure, .NET, TypeScript, VS Code, and Windows documentation.",
+      "examplePrompts": [
+        "Look up the latest autoscaling configuration and CLI deployment examples for Azure Container Apps",
+        "Search Microsoft Learn for official documentation on the Windows AppContainer sandbox security model",
+        "Fetch official authentication and streaming code samples for the latest .NET and TypeScript SDKs"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote Docs MCP",
+          "detail": "Connects directly to https://learn.microsoft.com/api/mcp for zero-auth Microsoft and Azure docs and code samples"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "microsoft_docs_search / microsoft_docs_fetch",
+          "summary": "Search Microsoft and Azure documentation chunks by topic and retrieve full Markdown articles."
+        },
+        {
+          "name": "microsoft_code_sample_search",
+          "summary": "Filter official runnable code samples across SDKs, CLIs, and cloud services by programming language."
+        }
+      ]
+    }
+  }
+}

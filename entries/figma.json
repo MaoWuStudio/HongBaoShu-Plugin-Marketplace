@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "figma",
+  "order": 5,
+  "name": "Figma",
+  "summary": "Official Figma MCP server and Skills for design-to-code, variables, Code Connect, and canvas workflows.",
+  "description": "Official Figma plugin (figma/mcp-server-guide) bundling Figma's hosted remote MCP server (https://mcp.figma.com/mcp) with browser OAuth sign-in and official Figma Skills for design-to-code, variable inspection, Code Connect, and canvas editing.",
+  "category": "creative",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "安装后默认连接 Figma 官方云端 MCP（https://mcp.figma.com/mcp）并通过浏览器完成 OAuth 授权，无需桌面端；如需连本机 Figma Desktop Dev Mode，可在连接配置中将地址改为 http://127.0.0.1:3845/mcp。",
+  "examplePrompts": [
+    "读取这个 Figma 链接里的画板结构与设计变量，按当前项目样式系统还原成 React 组件",
+    "提取这份 Figma 文件的颜色、字号与间距变量令牌并对照现有 CSS 变量",
+    "帮我为设计库里的 Button 组件生成 Code Connect 映射并检查变体状态"
+  ],
+  "includedItems": [
+    {
+      "label": "官方云端 MCP 服务",
+      "detail": "默认直连 https://mcp.figma.com/mcp（支持浏览器 OAuth 登录），无需运行桌面端"
+    },
+    {
+      "label": "官方技能套件",
+      "detail": "包含设计转代码、变量令牌读取、画布生成与 Code Connect 组件映射规范"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "get_design_context",
+      "summary": "按 Figma 文件或节点链接读取图层结构、Auto Layout 约束、样式与设计令牌。"
+    },
+    {
+      "name": "get_variable_defs",
+      "summary": "获取设计稿中绑定的颜色、字号、圆角与间距变量定义，便于对齐前端主题变量。"
+    }
+  ],
+  "author": "Figma",
+  "homepageUrl": "https://developers.figma.com/docs/figma-mcp-server/",
+  "repositoryUrl": "https://github.com/figma/mcp-server-guide",
+  "source": {
+    "kind": "github",
+    "repository": "figma/mcp-server-guide"
+  },
+  "packageIds": [
+    "figma"
+  ],
+  "iconGlyph": "figma",
+  "iconAccent": "#EA4C1D",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Connects by default to the official Figma cloud MCP (https://mcp.figma.com/mcp) with browser OAuth and no desktop app required; to use local Figma Desktop Dev Mode instead, change the URL to http://127.0.0.1:3845/mcp in connection settings.",
+      "examplePrompts": [
+        "Read the frame hierarchy and design variables from this Figma link and build a React component matching our current styling system",
+        "Extract color, font-size, and spacing variable tokens from this Figma file and compare them against existing CSS variables",
+        "Generate a Code Connect mapping for the Button component in our design library and verify its variant states"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Cloud MCP Service",
+          "detail": "Connects by default to https://mcp.figma.com/mcp (browser OAuth supported) without running the desktop app"
+        },
+        {
+          "label": "Official Skill Suite",
+          "detail": "Includes design-to-code, variable token inspection, canvas generation, and Code Connect component mapping workflows"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "get_design_context",
+          "summary": "Read layer hierarchies, Auto Layout constraints, styles, and design tokens from a Figma file or node URL."
+        },
+        {
+          "name": "get_variable_defs",
+          "summary": "Inspect bound color, typography, radius, and spacing variable definitions to align frontend theme tokens."
+        }
+      ]
+    }
+  }
+}

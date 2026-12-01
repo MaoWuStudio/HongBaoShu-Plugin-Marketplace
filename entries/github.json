@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "github",
+  "order": 18,
+  "name": "GitHub",
+  "summary": "Search repositories, inspect pull requests and issues, review code, and manage workflows via the official GitHub MCP server.",
+  "description": "Connect to GitHub's official remote MCP server (https://api.githubcopilot.com/mcp/) using a Fine-grained Personal Access Token (PAT) stored in the Host encrypted keychain to read repositories, triage issues and PRs, inspect Actions runs, and search code.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "api-key",
+  "authBadge": "需访问令牌 (PAT)",
+  "prerequisiteNote": "添加后将配置 GitHub 官方远程 MCP（Authorization: Bearer）并打开连接窗口，点击「填写密钥」录入一次 Fine-grained PAT（仅保存在系统加密凭据库，不会明文落盘）。建议按需仅勾选目标仓库的最小权限。",
+  "credentialSetup": {
+    "label": "创建 Fine-grained PAT",
+    "url": "https://github.com/settings/personal-access-tokens/new",
+    "hint": "勾选目标仓库与所需最小权限后复制 github_pat_... 直接粘贴，无需填写 Bearer 前缀。"
+  },
+  "examplePrompts": [
+    "列出这个仓库最近 10 个未合并的 Pull Request 并汇总阻塞审查意见",
+    "查看今天失败的 GitHub Actions 工作流日志并定位报错提交",
+    "帮我按标签整理当前仓库待处理的 Bug Issue 并输出优先级建议"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://api.githubcopilot.com/mcp/，使用系统安全库托管的 GitHub PAT 进行 Bearer 鉴权"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Repositories & Code Search",
+      "summary": "跨仓库检索代码、提交历史、分支差异与文件内容，快速对齐上下游实现。"
+    },
+    {
+      "name": "Issues, Pull Requests & Actions",
+      "summary": "读取与管理 Issue、审查 PR Diff 与评论、排查 CI/CD 工作流运行状态。"
+    }
+  ],
+  "author": "GitHub",
+  "homepageUrl": "https://github.com/github/github-mcp-server",
+  "repositoryUrl": "https://github.com/github/github-mcp-server",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "github",
+    "name": "GitHub",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "authentication": {
+      "type": "header",
+      "headerName": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "packageIds": [
+    "github"
+  ],
+  "iconGlyph": "github",
+  "iconAccent": "#181717",
+  "i18n": {
+    "en-US": {
+      "authBadge": "PAT Required",
+      "prerequisiteNote": "Configures the official GitHub remote MCP (Authorization: Bearer) and opens the connection dialog. Click \"Enter Key\" once to save a Fine-grained PAT (stored encrypted in your OS keychain, never written in plaintext). Grant only the minimum permissions needed for target repositories.",
+      "credentialSetup": {
+        "label": "Create Fine-grained PAT",
+        "hint": "Select target repositories and minimal permissions, then paste github_pat_... directly without the Bearer prefix."
+      },
+      "examplePrompts": [
+        "List the 10 most recent open Pull Requests in this repository and summarize blocking review comments",
+        "Inspect failed GitHub Actions workflow logs from today and identify the offending commit",
+        "Group open bug issues in this repository by label and recommend triage priorities"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://api.githubcopilot.com/mcp/ using Bearer auth backed by a GitHub PAT in the OS keychain"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Repositories & Code Search",
+          "summary": "Search code, commit history, branch diffs, and file contents across repositories to align upstream and downstream changes."
+        },
+        {
+          "name": "Issues, Pull Requests & Actions",
+          "summary": "Read and manage Issues, review PR diffs and comments, and diagnose CI/CD workflow runs."
+        }
+      ]
+    }
+  }
+}

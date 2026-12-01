@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "sentry",
+  "order": 32,
+  "name": "Sentry",
+  "summary": "Official Sentry plugin for debugging with MCP and skill capabilities.",
+  "description": "Official Sentry plugin to help with production error debugging, issue triage, and root-cause analysis using MCP and skill capabilities.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "安装后通过浏览器登录 Sentry 账号即可访问有权限的组织与项目错误记录。",
+  "examplePrompts": [
+    "拉取今天新增报错次数最多的 5 个 Sentry Issue 并归类根因",
+    "结合当前仓库代码分析这个 Sentry 堆栈报错并给出最小修复",
+    "对比最近两个发布版本有没有新引入的异常回归"
+  ],
+  "includedItems": [
+    {
+      "label": "远程 MCP 服务",
+      "detail": "直连 Sentry 组织与项目，读取 Issue 详情、堆栈帧与 Release 记录"
+    },
+    {
+      "label": "故障排查技能",
+      "detail": "将线上报错上下文与本地源码联动，辅助定位根因并验证回归"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Issue & Stacktrace Lookup",
+      "summary": "按项目、环境或 Issue ID 检索完整异常堆栈、面包屑日志与影响用户数。"
+    },
+    {
+      "name": "Release Regression Triage",
+      "summary": "核对版本发布前后的错误率变化，快速定位引入回归的改动范围。"
+    }
+  ],
+  "author": "Sentry",
+  "homepageUrl": "https://sentry.io",
+  "repositoryUrl": "https://github.com/getsentry/plugin-claude",
+  "source": {
+    "kind": "github",
+    "repository": "getsentry/plugin-claude"
+  },
+  "packageIds": [
+    "sentry"
+  ],
+  "iconGlyph": "sentry",
+  "iconAccent": "#7C3AED",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Sign in to your Sentry account in the browser after installation to access authorized organizations and project issues.",
+      "examplePrompts": [
+        "Fetch the top 5 highest-volume new Sentry issues today and group them by root cause",
+        "Analyze this Sentry stack trace against our repository source and propose a minimal fix",
+        "Compare the last two releases to check for newly introduced error regressions"
+      ],
+      "includedItems": [
+        {
+          "label": "Remote MCP Service",
+          "detail": "Connects directly to Sentry organizations and projects to inspect issue details, stack frames, and releases"
+        },
+        {
+          "label": "Incident Triage Skills",
+          "detail": "Correlates production error context with local source code to pinpoint root causes and verify fixes"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Issue & Stacktrace Lookup",
+          "summary": "Retrieve full exception stack traces, breadcrumbs, and affected user counts by project, environment, or Issue ID."
+        },
+        {
+          "name": "Release Regression Triage",
+          "summary": "Compare error rates before and after releases to isolate regressions quickly."
+        }
+      ]
+    }
+  }
+}

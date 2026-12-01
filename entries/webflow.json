@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "webflow",
+  "order": 9,
+  "name": "Webflow",
+  "summary": "Manage Webflow sites, CMS collections, pages, and publishing workflows via the official Webflow MCP server.",
+  "description": "Connect to Webflow's official remote MCP server (https://mcp.webflow.com/mcp) with browser OAuth sign-in to inspect sites, manage CMS items and collections, update page SEO metadata, and coordinate site publishing.",
+  "category": "creative",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Webflow 官方远程 MCP 端点（https://mcp.webflow.com/mcp）并引导通过浏览器完成 Webflow 账号 OAuth 授权。",
+  "examplePrompts": [
+    "列出我 Webflow 账号里的所有站点，并检查官网首页的 SEO 标题与描述配置",
+    "读取 Blog CMS 集合结构，帮我批量起草并写入 3 篇新版本发布日志条目",
+    "检查营销落地页的页面列表与未发布草稿，确认无误后准备上线清单"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.webflow.com/mcp（OAuth 授权），管理 Webflow 站点、页面与 CMS 集合"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Sites & Pages Management",
+      "summary": "列出站点与页面结构，读取与更新页面元数据、自定义代码及发布状态。"
+    },
+    {
+      "name": "CMS Collections & Items",
+      "summary": "查看 CMS Schema 并创建、更新或批量管理博客、案例与文档条目。"
+    }
+  ],
+  "author": "Webflow",
+  "homepageUrl": "https://webflow.com",
+  "repositoryUrl": "https://developers.webflow.com/mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "webflow",
+    "name": "Webflow",
+    "url": "https://mcp.webflow.com/mcp"
+  },
+  "packageIds": [
+    "webflow"
+  ],
+  "iconGlyph": "webflow",
+  "iconAccent": "#146EF5",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Webflow remote MCP endpoint (https://mcp.webflow.com/mcp) and guides you through browser OAuth authorization.",
+      "examplePrompts": [
+        "List all sites in my Webflow account and audit the SEO title and meta description on the homepage",
+        "Inspect the Blog CMS collection schema and draft 3 new release-note entries",
+        "Review marketing landing pages and unpublished drafts to prepare a launch checklist"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.webflow.com/mcp (OAuth) to manage Webflow sites, pages, and CMS collections"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Sites & Pages Management",
+          "summary": "List site and page hierarchies, and inspect or update page metadata, custom code, and publish state."
+        },
+        {
+          "name": "CMS Collections & Items",
+          "summary": "Inspect CMS schemas and create, update, or batch-manage blog, case-study, and documentation items."
+        }
+      ]
+    }
+  }
+}

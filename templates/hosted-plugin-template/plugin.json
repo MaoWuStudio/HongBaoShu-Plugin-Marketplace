@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "example-community-helper",
+  "version": "0.1.0",
+  "description": "Template for a self-contained HBS plugin hosted directly inside HongBaoShu-Plugin-Marketplace.",
+  "extensions": {
+    "com.hongbaoshu": {
+      "schemaVersion": 1,
+      "displayName": "示例社区技能插件",
+      "icon": "icon.svg",
+      "i18n": {
+        "en-US": {
+          "displayName": "Example Community Skill Plugin",
+          "description": "Template for a self-contained HBS plugin hosted directly inside HongBaoShu-Plugin-Marketplace."
+        }
+      }
+    }
+  }
+}

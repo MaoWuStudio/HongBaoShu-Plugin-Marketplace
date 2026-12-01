@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "vercel",
+  "order": 24,
+  "name": "Vercel",
+  "summary": "Build and deploy web apps and agents.",
+  "description": "Official Vercel plugin for building, configuring, and deploying web apps and AI agents with Next.js, AI SDK, and Turborepo.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "技能包即装即用；访问线上项目与部署日志时需完成 Vercel 账号授权。",
+  "examplePrompts": [
+    "检查我最近一次 Vercel 预览部署为什么构建失败",
+    "帮我把当前 Next.js 接口改造成 AI SDK 流式输出",
+    "优化这个 Turborepo 仓库的构建缓存配置"
+  ],
+  "includedItems": [
+    {
+      "label": "远程 MCP 服务",
+      "detail": "查询 Vercel 项目列表、环境变量与构建/运行日志"
+    },
+    {
+      "label": "工程技能集",
+      "detail": "涵盖 Next.js、Vercel AI SDK 与 Turborepo 的官方实现规范"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Deployments & Build Logs",
+      "summary": "拉取预览与生产环境的构建日志、部署状态和域名配置信息。"
+    },
+    {
+      "name": "Next.js & AI SDK Skills",
+      "summary": "提供 App Router、流式工具调用与缓存失效策略的最新工程模板。"
+    }
+  ],
+  "author": "Vercel",
+  "homepageUrl": "https://vercel.com",
+  "repositoryUrl": "https://github.com/vercel/vercel-plugin",
+  "source": {
+    "kind": "github",
+    "repository": "vercel/vercel-plugin"
+  },
+  "packageIds": [
+    "vercel"
+  ],
+  "iconGlyph": "vercel",
+  "iconAccent": "#52525B",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Skills work out of the box; inspecting live projects and deployment logs requires Vercel account authorization.",
+      "examplePrompts": [
+        "Check why my latest Vercel preview deployment failed to build",
+        "Convert this Next.js route handler to stream responses with the AI SDK",
+        "Optimize the build cache configuration for this Turborepo monorepo"
+      ],
+      "includedItems": [
+        {
+          "label": "Remote MCP Service",
+          "detail": "Query Vercel projects, environment variables, and build/runtime logs"
+        },
+        {
+          "label": "Engineering Skill Suite",
+          "detail": "Covers official implementation patterns for Next.js, Vercel AI SDK, and Turborepo"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Deployments & Build Logs",
+          "summary": "Fetch build logs, deployment states, and domain configurations across preview and production environments."
+        },
+        {
+          "name": "Next.js & AI SDK Skills",
+          "summary": "Provide up-to-date engineering templates for App Router, streaming tool calls, and cache invalidation."
+        }
+      ]
+    }
+  }
+}
