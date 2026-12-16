@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "dot-review-packing-list",
+  "order": 41,
+  "name": "行李清单（审核测试）",
+  "summary": "将已有的行李列表整理成可勾选的清单。",
+  "description": "把用户给出的旅行物品整理成 Markdown 清单，保留数量，合并完全相同的行。仅用于私有仓库的投稿审核测试。",
+  "category": "productivity-collab",
+  "featured": false,
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "无需登录",
+  "examplePrompts": [
+    "整理这份清单\n护照\n充电线 × 2\n护照"
+  ],
+  "author": "MaoWuStudio",
+  "homepageUrl": "https://github.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace",
+  "repositoryUrl": "https://github.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace",
+  "source": {
+    "kind": "hosted-plugin",
+    "directory": "plugins/dot-review-packing-list"
+  },
+  "packageIds": [
+    "dot-review-packing-list"
+  ],
+  "iconGlyph": "PL",
+  "iconAccent": "#0284C7",
+  "i18n": {
+    "en-US": {
+      "name": "Packing List (Review Test)",
+      "summary": "Turn a packing list into a checklist.",
+      "description": "Convert a packing list into Markdown checkboxes, keeping quantities and removing exact duplicate lines. For private review testing only.",
+      "authBadge": "No sign-in required",
+      "examplePrompts": [
+        "Format this packing list\nPassport\nCharging cable × 2\nPassport"
+      ]
+    }
+  }
+}

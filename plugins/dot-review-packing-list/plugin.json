@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dot-review-packing-list",
+  "version": "0.1.0",
+  "description": "把用户给出的旅行物品整理成 Markdown 清单，保留数量，合并完全相同的行。仅用于私有仓库的投稿审核测试。",
+  "extensions": {
+    "com.hongbaoshu": {
+      "schemaVersion": 1,
+      "displayName": "行李清单（审核测试）",
+      "i18n": {
+        "en-US": {
+          "displayName": "Packing List (Review Test)",
+          "description": "Convert a packing list into Markdown checkboxes, keeping quantities and removing exact duplicate lines. For private review testing only."
+        }
+      }
+    }
+  }
+}
