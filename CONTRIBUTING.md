@@ -21,6 +21,12 @@
    ```
 3. 合并到 `main` 时，GitHub Actions 会自动把该目录打成确定性 ZIP（无符号链接、UTF-8 路径、SHA-256 校验），并在最终发布的 `catalog.v1.json` 中重写为标准可下载的 `zip` 源。
 
+## 外观扩展与精选浏览器扩展
+
+HBS 皮肤可使用 `appearance-themes` 分类和 `主题`、`皮肤` 标签。可选的 `previewUrl` 是供用户主动打开的 HTTPS 截图链接。其他新增分类包括 `workbench-apps`、`prompts-personas` 和 `channels-automation`。
+
+浏览器扩展在 `browser-extensions.v1.json` 单独投稿。参考其中的 Dark Reader 条目，填写稳定的 `id`、名称、中英文简介、分类、作者、许可证和 `source`。仅收录由开源项目官方 GitHub Releases 提供的 Chromium 安装包。审核时核对许可证、商店 ID 和最新正式发布包，确认 `assetPattern` 唯一匹配已构建 ZIP。可用一个 `*` 匹配版本号。请勿使用源码压缩包或下载镜像。更新时保持相同的条目 ID 和作者仓库。
+
 ## 安全红线（CI 会自动拦截）
 
 - 禁止非 `https://` 的远程 URL，禁止在 URL 中嵌入用户名/密码，禁止指向 `localhost` 或私网地址。

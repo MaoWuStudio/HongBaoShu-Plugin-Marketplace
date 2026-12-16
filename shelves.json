@@ -45,6 +45,42 @@
         "zh-CN": { "title": "效率与协作" },
         "en-US": { "title": "Productivity & Collaboration" }
       }
+    },
+    {
+      "id": "appearance-themes",
+      "title": "外观与主题皮肤",
+      "titleEn": "Themes & Appearance",
+      "i18n": {
+        "zh-CN": { "title": "外观与主题皮肤" },
+        "en-US": { "title": "Themes & Appearance" }
+      }
+    },
+    {
+      "id": "workbench-apps",
+      "title": "工作面与应用",
+      "titleEn": "Workbench & Apps",
+      "i18n": {
+        "zh-CN": { "title": "工作面与应用" },
+        "en-US": { "title": "Workbench & Apps" }
+      }
+    },
+    {
+      "id": "prompts-personas",
+      "title": "角色与提示词",
+      "titleEn": "Personas & Prompts",
+      "i18n": {
+        "zh-CN": { "title": "角色与提示词" },
+        "en-US": { "title": "Personas & Prompts" }
+      }
+    },
+    {
+      "id": "channels-automation",
+      "title": "渠道与自动化",
+      "titleEn": "Providers & Automation",
+      "i18n": {
+        "zh-CN": { "title": "渠道与自动化" },
+        "en-US": { "title": "Providers & Automation" }
+      }
     }
   ]
 }

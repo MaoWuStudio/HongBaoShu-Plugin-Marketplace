@@ -7,9 +7,10 @@ export const ALLOWED_CATEGORIES = new Set([
   'creative',
   'cloud-hosting',
   'productivity-collab',
+  'appearance-themes', 'workbench-apps', 'prompts-personas', 'channels-automation',
 ])
 
-export const ALLOWED_CAPABILITIES = new Set(['MCP', 'Skill', '应用', '主题'])
+export const ALLOWED_CAPABILITIES = new Set(['MCP', 'Skill', '应用', '主题', '皮肤', '语言包', '提示词', '渠道适配'])
 export const ALLOWED_AUTH_MODES = new Set(['none', 'oauth', 'local-app', 'api-key'])
 export const ALLOWED_STDIO_COMMANDS = new Set(['npx', 'uvx', 'node', 'python', 'python3'])
 export const ALLOWED_ICON_EXTENSIONS = new Set(['.svg', '.png', '.webp', '.jpg', '.jpeg', '.avif', '.ico'])
@@ -51,6 +52,7 @@ const ALLOWED_TOP_LEVEL_KEYS = new Set([
   'companionMcp',
   'iconGlyph',
   'iconUrl',
+  'previewUrl',
   'iconAccent',
   'i18n',
 ])
@@ -326,6 +328,7 @@ export async function validateCatalogEntry(entry, { expectedFileId, repoRoot }) 
   }
 
   if (!isNonEmptyString(entry.author, 120)) errors.push('author must be a non-empty string')
+  if (entry.previewUrl !== undefined) validatePublicHttpsUrl(entry.previewUrl, 'previewUrl', errors)
   validatePublicHttpsUrl(entry.homepageUrl, 'homepageUrl', errors)
   validatePublicHttpsUrl(entry.repositoryUrl, 'repositoryUrl', errors)
 

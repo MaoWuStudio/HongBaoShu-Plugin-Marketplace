@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "ublock-origin-lite",
+      "name": "uBlock Origin Lite",
+      "summary": "拦截广告和跟踪请求",
+      "summaryEn": "Block ads and tracking requests",
+      "category": "adblock-privacy",
+      "featured": true,
+      "author": "Raymond Hill",
+      "license": "GPL-3.0",
+      "knownExtensionIds": [
+        "ddkjiahejlhfcafbddmgiahcphecmpfh",
+        "cimighlppcgcoapaliogpjjdehbnofhn"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "uBlockOrigin/uBOL-home",
+        "assetPattern": "uBOLite_*.chromium.zip"
+      }
+    },
+    {
+      "id": "dark-reader",
+      "name": "Dark Reader",
+      "summary": "为网页生成深色配色，调整亮度与对比度",
+      "summaryEn": "Adjust website colors, brightness and contrast",
+      "category": "appearance-styling",
+      "featured": true,
+      "author": "Dark Reader",
+      "license": "MIT",
+      "knownExtensionIds": [
+        "eimadpbcbfnmbkopoojfekhnkhdbieeh"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "darkreader/darkreader",
+        "assetPattern": "darkreader-chrome-mv3.zip"
+      }
+    },
+    {
+      "id": "violentmonkey",
+      "name": "Violentmonkey",
+      "summary": "管理和运行网页用户脚本",
+      "summaryEn": "Manage and run userscripts",
+      "category": "userscripts-automation",
+      "featured": true,
+      "author": "Violentmonkey",
+      "license": "MIT",
+      "knownExtensionIds": [
+        "jinjaccalgkegednnccohejagnlnfdag"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "violentmonkey/violentmonkey",
+        "assetPattern": "Violentmonkey-mv3-v*.zip"
+      }
+    },
+    {
+      "id": "singlefile",
+      "name": "SingleFile",
+      "summary": "将完整网页保存成一个 HTML 文件",
+      "summaryEn": "Save a complete page as a single HTML file",
+      "category": "clipping-reading",
+      "featured": true,
+      "author": "Gildas Lormeau",
+      "license": "AGPL-3.0",
+      "knownExtensionIds": [
+        "mpiodijhokgodhhofbcjdecpffjipkle"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "gildas-lormeau/SingleFile-MV3",
+        "assetPattern": "singlefile-extension-chromium.zip"
+      }
+    },
+    {
+      "id": "stylus",
+      "name": "Stylus",
+      "summary": "为不同网站安装和编辑自定义样式",
+      "summaryEn": "Install and edit custom styles for websites",
+      "category": "appearance-styling",
+      "featured": false,
+      "author": "OpenStyles",
+      "license": "GPL-3.0",
+      "knownExtensionIds": [
+        "clngdbkpkpeebahjckkjfobafhncgmne"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "openstyles/stylus",
+        "assetPattern": "stylus-chrome-mv3-v*-id.zip"
+      }
+    }
+  ]
+}

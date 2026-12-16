@@ -51,7 +51,7 @@ test('all repository marketplace entries validate cleanly with complete en-US i1
   const result = await loadAndValidateMarketplace(repoRoot)
   assert.equal(result.ok, true, result.errors.join('\n'))
   assert.ok(result.entries.length >= 40, `Expected at least 40 entries, got ${result.entries.length}`)
-  assert.equal(result.shelves.length, 5)
+  assert.equal(result.shelves.length, 9)
   for (const entry of result.entries) {
     assert.ok(entry.i18n?.['en-US'], `Expected en-US localization for ${entry.id}`)
   }
@@ -107,6 +107,7 @@ test('validator rejects unsafe URLs, path traversal, filename mismatch, and disa
 test('buildMarketplaceCatalog packages hosted-plugin directories into deterministic verified ZIPs', async () => {
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'hbs-mkt-hosted-'))
   try {
+    await fs.copyFile(path.join(repoRoot, 'browser-extensions.v1.json'), path.join(tempRoot, 'browser-extensions.v1.json'))
     await fs.copyFile(path.join(repoRoot, 'shelves.json'), path.join(tempRoot, 'shelves.json'))
     await fs.mkdir(path.join(tempRoot, 'entries'), { recursive: true })
     await fs.mkdir(path.join(tempRoot, 'icons'), { recursive: true })
@@ -157,6 +158,8 @@ test('buildMarketplaceCatalog packages hosted-plugin directories into determinis
     const outB = path.join(tempRoot, 'dist-b')
     const baseUrl = 'https://starskychiba638.github.io/HongBaoShu-Plugin-Marketplace'
     const buildA = await buildMarketplaceCatalog({ root: tempRoot, outDir: outA, baseUrl })
+    const browserCatalog = JSON.parse(await fs.readFile(path.join(outA, 'browser-extensions.v1.json'), 'utf8'))
+    assert.ok(browserCatalog.entries.length > 0)
     const buildB = await buildMarketplaceCatalog({ root: tempRoot, outDir: outB, baseUrl })
 
     assert.equal(buildA.packagedHostedPlugins.length, 1)

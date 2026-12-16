@@ -38,7 +38,7 @@
     "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
     "category": {
       "type": "string",
-      "enum": ["coding-dev-tools", "creative", "cloud-hosting", "productivity-collab"]
+      "enum": ["coding-dev-tools", "creative", "cloud-hosting", "productivity-collab", "appearance-themes", "workbench-apps", "prompts-personas", "channels-automation"]
     },
     "featured": { "type": "boolean" },
     "capabilities": {
@@ -47,7 +47,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "enum": ["MCP", "Skill", "应用", "主题"]
+        "enum": ["MCP", "Skill", "应用", "主题", "皮肤", "语言包", "提示词", "渠道适配"]
       }
     },
     "authMode": {
@@ -102,6 +102,7 @@
       }
     },
     "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "previewUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
     "homepageUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
     "repositoryUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
     "source": {

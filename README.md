@@ -1,8 +1,8 @@
 # HongBaoShu Plugin Marketplace · 鸿宝书官方插件市场
 
-无服务器（Serverless）、纯 GitHub 驱动的 [鸿宝书（HongBaoShu / HBS）](https://github.com/StarSkyChiba638/HongBaoShu) 官方插件市场仓库。
+无服务器（Serverless）、纯 GitHub 驱动的 [鸿宝书（HongBaoShu / HBS）](https://github.com/MaoWuStudio/HongBaoShu) 官方插件市场仓库。
 
-- **零服务器成本**：所有插件条目以单文件 JSON 存于 `entries/`，PR 合并到 `main` 后由 GitHub Actions 自动校验、打包并发布静态 `catalog.v1.json` 到 `catalog-dist` 分支。
+- **零服务器成本**：所有插件条目以单文件 JSON 存于 `entries/`，PR 合并到 `main` 后由 GitHub Actions 自动校验、打包并发布静态 `catalog.v1.json` 和 `browser-extensions.v1.json` 到 `catalog-dist` 分支。
 - **双轨托管**：
   - **指针型条目**：指向第三方官方 GitHub 插件仓库（`github`）、标准远程 MCP（`mcp-http`）、标准本地 MCP（`mcp-stdio`）或带 SHA-256 校验的 ZIP（`zip`）；
   - **仓内托管型**：轻量技能、主题、语言包或页面插件可直接放进 `plugins/<slug>/`，构建时自动打成确定性 ZIP 并生成 SHA-256。
@@ -12,6 +12,7 @@
 
 ```text
 HongBaoShu-Plugin-Marketplace/
+├── browser-extensions.v1.json         # 精选浏览器扩展与上游发布包匹配规则
 ├── shelves.json                       # 市场货架与多语言标题
 ├── schema/                            # JSON Schema (v1)
 │   ├── catalog-entry.v1.schema.json
@@ -52,13 +53,11 @@ npm run preview    # 启动本地预览服务 http://127.0.0.1:4178（含 /catal
    即可在 `http://127.0.0.1:4178/catalog.v1.json` 预览最新静态目录（支持 `ETag` 与 `304 Not Modified`），同时在浏览器打开 `http://127.0.0.1:4178/` 可视化检查所有卡片与中英双语切换。
 3. 也可通过带 `GITHUB_TOKEN` 的 GitHub Raw / API 直接读取私有仓 `catalog-dist` 分支的 `catalog.v1.json`。
 
-### 正式发布当天（一键切 Public，零代码改动）
-1. 在 GitHub 仓库 `Settings → General → Danger Zone` 将可见性切换为 **Public**。
-2. 在 `Settings → Pages` 中将 Source 设为 **Deploy from a branch** → 选择 **`catalog-dist`** 分支 `/ (root)`。
-3. 生效后即可通过零服务器主备双源向全部 HBS 用户分发：
-   - **主源（GitHub Pages）**：`https://starskychiba638.github.io/HongBaoShu-Plugin-Marketplace/catalog.v1.json`
-   - **镜像源（jsDelivr CDN）**：`https://cdn.jsdelivr.net/gh/StarSkyChiba638/HongBaoShu-Plugin-Marketplace@catalog-dist/catalog.v1.json`
-   - 若绑定自定义域名，在仓库 `Settings → Variables → Actions` 添加 `MARKETPLACE_BASE_URL` 并重新触发发布即可。
+### 正式公开
+
+正式仓库名为 `MaoWuStudio/HongBaoShu-Plugin-Marketplace`。客户端默认读取 `catalog-dist` 分支的 [HBS 市场](https://raw.githubusercontent.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/catalog-dist/catalog.v1.json) 与 [浏览器扩展](https://raw.githubusercontent.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/catalog-dist/browser-extensions.v1.json)。公开仓库后即可读取，静态预览页可按需启用 GitHub Pages。
+
+`MARKETPLACE_BASE_URL` 控制构建产物中的托管 ZIP 和图标地址。客户端使用 `HBS_MARKETPLACE_GITHUB_REPO` 选择仓库，或用 `HBS_MARKETPLACE_CATALOG_URL` 和 `HBS_BROWSER_EXTENSION_CATALOG_URL` 分别覆盖目录的 HTTPS 直链。
 
 ## 贡献插件
 

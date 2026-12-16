@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { readBrowserCatalog } from './lib/browser-catalog.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -212,9 +213,11 @@ export async function buildMarketplaceCatalog({ root = defaultRoot, outDir = pat
     throw new Error(`Marketplace validation failed:\n${validation.errors.map(e => `  - ${e}`).join('\n')}`)
   }
 
+  const browserCatalog = await readBrowserCatalog(root)
   await fs.rm(outDir, { recursive: true, force: true })
   await fs.mkdir(outDir, { recursive: true })
 
+  await fs.writeFile(path.join(outDir, 'browser-extensions.v1.json'), JSON.stringify(browserCatalog, null, 2) + '\n')
   // Copy hosted icons if any exist
   const iconsSourceDir = path.join(root, 'icons')
   try {
