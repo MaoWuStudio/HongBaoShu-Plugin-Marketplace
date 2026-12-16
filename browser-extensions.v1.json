@@ -91,6 +91,114 @@
         "repository": "openstyles/stylus",
         "assetPattern": "stylus-chrome-mv3-v*-id.zip"
       }
+    },
+    {
+      "id": "obsidian-web-clipper",
+      "name": "Obsidian Web Clipper",
+      "summary": "剪藏网页、摘录和高亮内容，保存为 Markdown",
+      "summaryEn": "Clip pages, selections and highlights as Markdown",
+      "category": "clipping-reading",
+      "featured": true,
+      "author": "Obsidian",
+      "license": "MIT",
+      "knownExtensionIds": [
+        "cnjifjpddelmedmihgijeibhnjfabmlf"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "obsidianmd/obsidian-clipper",
+        "assetPattern": "obsidian-web-clipper-*-chrome.zip"
+      }
+    },
+    {
+      "id": "linguist",
+      "name": "Linguist",
+      "summary": "翻译网页和选中的文字，收藏常用译文",
+      "summaryEn": "Translate pages and selected text, and save translations",
+      "category": "translation-productivity",
+      "featured": true,
+      "author": "Linguist",
+      "license": "BSD-3-Clause",
+      "knownExtensionIds": [
+        "gbefmodhlophhakmoecijeppjblibmie"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "translate-tools/linguist",
+        "assetPattern": "chrome.zip"
+      }
+    },
+    {
+      "id": "video-speed-controller",
+      "name": "Video Speed Controller",
+      "summary": "用快捷键调节网页视频的播放速度、快进和回退",
+      "summaryEn": "Control playback speed and seek through videos with shortcuts",
+      "category": "video-enhancements",
+      "featured": false,
+      "author": "Ilya Grigorik",
+      "license": "MIT",
+      "knownExtensionIds": [
+        "nffaoalbilbmmfgbnbgppjihopabppdk"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "igrigorik/videospeed",
+        "assetPattern": "videospeed-*.zip"
+      }
+    },
+    {
+      "id": "sponsorblock",
+      "name": "SponsorBlock",
+      "summary": "根据社区标注跳过 YouTube 视频中的赞助片段",
+      "summaryEn": "Skip community-marked sponsored segments on YouTube",
+      "category": "video-enhancements",
+      "featured": false,
+      "author": "Ajay Ramachandran",
+      "license": "GPL-3.0",
+      "knownExtensionIds": [
+        "mnjggcdmjocbbbhaepdhchncahnbgone"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "ajayyy/SponsorBlock",
+        "assetPattern": "ChromeExtension.zip"
+      }
+    },
+    {
+      "id": "rsshub-radar",
+      "name": "RSSHub Radar",
+      "summary": "发现当前网站的 RSS 和 RSSHub 订阅源",
+      "summaryEn": "Discover RSS and RSSHub feeds on the current site",
+      "category": "clipping-reading",
+      "featured": false,
+      "author": "DIYgod",
+      "license": "AGPL-3.0",
+      "knownExtensionIds": [
+        "kefjpfngnndepjbopdmoebkipbgkggaa"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "DIYgod/RSSHub-Radar",
+        "assetPattern": "chrome-mv3-prod.zip"
+      }
+    },
+    {
+      "id": "return-youtube-dislike",
+      "name": "Return YouTube Dislike",
+      "summary": "在 YouTube 视频下显示估算的点踩数",
+      "summaryEn": "Show estimated dislike counts on YouTube videos",
+      "category": "video-enhancements",
+      "featured": false,
+      "author": "Anarios",
+      "license": "GPL-3.0",
+      "knownExtensionIds": [
+        "gebbhagfogifgggkldgodflihgfeippi"
+      ],
+      "source": {
+        "kind": "github-release",
+        "repository": "Anarios/return-youtube-dislike",
+        "assetPattern": "return-youtube-dislike-chrome-*.zip"
+      }
     }
   ]
 }

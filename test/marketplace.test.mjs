@@ -110,7 +110,7 @@ test('buildMarketplaceCatalog packages hosted-plugin directories into determinis
     await fs.copyFile(path.join(repoRoot, 'browser-extensions.v1.json'), path.join(tempRoot, 'browser-extensions.v1.json'))
     await fs.copyFile(path.join(repoRoot, 'shelves.json'), path.join(tempRoot, 'shelves.json'))
     await fs.mkdir(path.join(tempRoot, 'entries'), { recursive: true })
-    await fs.mkdir(path.join(tempRoot, 'icons'), { recursive: true })
+    await fs.cp(path.join(repoRoot, 'icons', 'browser'), path.join(tempRoot, 'icons', 'browser'), { recursive: true })
     await fs.cp(
       path.join(repoRoot, 'templates', 'hosted-plugin-template'),
       path.join(tempRoot, 'plugins', 'sample-hosted'),
@@ -160,6 +160,10 @@ test('buildMarketplaceCatalog packages hosted-plugin directories into determinis
     const buildA = await buildMarketplaceCatalog({ root: tempRoot, outDir: outA, baseUrl })
     const browserCatalog = JSON.parse(await fs.readFile(path.join(outA, 'browser-extensions.v1.json'), 'utf8'))
     assert.ok(browserCatalog.entries.length > 0)
+    for (const entry of browserCatalog.entries) {
+      const png = await fs.readFile(path.join(tempRoot, 'icons', 'browser', entry.id + '.png'))
+      assert.equal(entry.icon, 'data:image/png;base64,' + png.toString('base64'))
+    }
     const buildB = await buildMarketplaceCatalog({ root: tempRoot, outDir: outB, baseUrl })
 
     assert.equal(buildA.packagedHostedPlugins.length, 1)

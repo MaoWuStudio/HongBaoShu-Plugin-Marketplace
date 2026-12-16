@@ -8,6 +8,7 @@ export const BROWSER_SHELVES = {
   'appearance-styling': '网页深色与样式',
   'clipping-reading': '网页剪藏与阅读',
   'translation-productivity': '翻译与效率',
+  'video-enhancements': '视频增强',
   'devtools-network': '前端与开发调试',
 }
 
@@ -49,5 +50,15 @@ export async function readBrowserCatalog(root) {
   const raw = JSON.parse(await fs.readFile(path.join(root, 'browser-extensions.v1.json'), 'utf8'))
   const { document, warnings } = parseBrowserCatalog(raw)
   if (warnings.length) throw new Error(warnings.join('\n'))
+  // Ship official package artwork with the catalog. Browsing the shelves
+  // must not contact an image host or download an extension in advance.
+  const base = await fs.realpath(root)
+  for (const entry of document.entries) {
+    const file = path.join(base, 'icons', 'browser', entry.id + '.png')
+    if (await fs.realpath(file) !== file) throw new Error('Unexpected browser icon path: ' + entry.id)
+    const bytes = await fs.readFile(file)
+    if (!bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) throw new Error('Invalid browser icon: ' + entry.id)
+    entry.icon = 'data:image/png;base64,' + bytes.toString('base64')
+  }
   return document
 }
