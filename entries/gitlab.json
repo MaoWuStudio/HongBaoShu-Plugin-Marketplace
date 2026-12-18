@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "gitlab",
+  "order": 19,
+  "name": "GitLab",
+  "summary": "Inspect GitLab projects, merge requests, issues, and CI/CD pipelines via the official GitLab remote MCP server.",
+  "description": "Connect to GitLab's official remote MCP server (https://gitlab.com/api/v4/mcp) with browser OAuth sign-in to search repositories, review merge requests, triage issues, and diagnose CI/CD pipeline runs.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 GitLab 官方远程 MCP 端点（https://gitlab.com/api/v4/mcp）并引导通过浏览器完成 GitLab 账号 OAuth 授权。",
+  "examplePrompts": [
+    "列出当前 GitLab 项目中待我评审的 Merge Request 并总结核心 Diff 风险",
+    "查看最近失败的 GitLab CI/CD Pipeline 作业日志并定位报错原因",
+    "按标签检索本项目高优先级 Issue 并生成本迭代排查清单"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://gitlab.com/api/v4/mcp（OAuth 授权），管理项目、Merge Request、Issue 与流水线"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Projects & Merge Requests",
+      "summary": "检索项目代码、提交记录、Merge Request 差异与评审讨论上下文。"
+    },
+    {
+      "name": "Issues & CI/CD Pipelines",
+      "summary": "查询与整理团队 Issue，排查 GitLab CI 流水线状态与失败作业。"
+    }
+  ],
+  "author": "GitLab",
+  "homepageUrl": "https://gitlab.com",
+  "repositoryUrl": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "gitlab",
+    "name": "GitLab",
+    "url": "https://gitlab.com/api/v4/mcp"
+  },
+  "packageIds": [
+    "gitlab"
+  ],
+  "iconGlyph": "gitlab",
+  "iconAccent": "#FC6D26",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official GitLab remote MCP endpoint (https://gitlab.com/api/v4/mcp) and guides you through browser OAuth authorization.",
+      "examplePrompts": [
+        "List Merge Requests awaiting my review in this GitLab project and summarize key diff risks",
+        "Inspect job logs from recently failed GitLab CI/CD pipelines and pinpoint the failure cause",
+        "Query high-priority issues by label in this project and generate a sprint triage checklist"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://gitlab.com/api/v4/mcp (OAuth) to manage projects, Merge Requests, Issues, and pipelines"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Projects & Merge Requests",
+          "summary": "Search project code, commits, Merge Request diffs, and review discussion threads."
+        },
+        {
+          "name": "Issues & CI/CD Pipelines",
+          "summary": "Query and organize team Issues and inspect GitLab CI pipeline status and failed jobs."
+        }
+      ]
+    }
+  }
+}

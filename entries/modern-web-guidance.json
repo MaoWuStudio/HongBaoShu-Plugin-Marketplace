@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "modern-web-guidance",
+  "order": 20,
+  "name": "Modern Web Guidance",
+  "summary": "Keep your coding agent up to date with the latest web best practices.",
+  "description": "Keep your coding agent up to date with the latest web best practices, browser compatibility data, and Chrome Extensions guidance.",
+  "category": "coding-dev-tools",
+  "featured": true,
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "即装即用",
+  "prerequisiteNote": "纯本地技能包，安装后自动启用，无需额外账号或本机服务。",
+  "examplePrompts": [
+    "审查当前项目里的前端页面，指出可以升级为现代原生 Web API 的地方",
+    "用现代原生 dialog 与 popover 实现无障碍的响应式弹窗和下拉菜单",
+    "按 Manifest V3 最佳实践创建一个带 Side Panel 的 Chrome 扩展骨架"
+  ],
+  "includedItems": [
+    {
+      "label": "现代 Web 最佳实践技能",
+      "detail": "涵盖现代 HTML/CSS/DOM API、表单、无障碍、安全与 Core Web Vitals 指南"
+    },
+    {
+      "label": "Chrome 扩展开发技能",
+      "detail": "内置 Manifest V3、Service Worker、Side Panel 与上架审核规范"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "modern-web-guidance",
+      "summary": "在编写前端页面、弹窗、动画、表格和性能修复前自动对齐最新原生浏览器标准。"
+    },
+    {
+      "name": "chrome-extensions",
+      "summary": "提供 Manifest V3 架构、权限最小化与 Chrome Web Store 发布最佳实践。"
+    }
+  ],
+  "author": "Google Chrome",
+  "homepageUrl": "https://developer.chrome.com/docs/modern-web-guidance",
+  "repositoryUrl": "https://github.com/GoogleChrome/modern-web-guidance",
+  "source": {
+    "kind": "github",
+    "repository": "GoogleChrome/modern-web-guidance",
+    "ref": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
+  },
+  "packageIds": [
+    "modern-web-guidance",
+    "modern-web-guidance-plugin"
+  ],
+  "iconGlyph": "modern-web",
+  "iconAccent": "#4285F4",
+  "i18n": {
+    "en-US": {
+      "authBadge": "Ready Out of the Box",
+      "prerequisiteNote": "Purely local skill pack. Enabled automatically after installation with no extra accounts or local daemons required.",
+      "examplePrompts": [
+        "Audit the frontend pages in this project and point out places that can upgrade to modern native Web APIs",
+        "Build accessible responsive modals and dropdown menus using native HTML dialog and popover APIs",
+        "Scaffold a Chrome Extension with a Side Panel following Manifest V3 best practices"
+      ],
+      "includedItems": [
+        {
+          "label": "Modern Web Best-Practice Skill",
+          "detail": "Covers modern HTML/CSS/DOM APIs, forms, accessibility, security, and Core Web Vitals guidance"
+        },
+        {
+          "label": "Chrome Extension Development Skill",
+          "detail": "Includes Manifest V3, Service Worker, Side Panel, and Chrome Web Store review guidelines"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "modern-web-guidance",
+          "summary": "Align with current native browser standards automatically before building pages, dialogs, animations, tables, or CWV fixes."
+        },
+        {
+          "name": "chrome-extensions",
+          "summary": "Provide Manifest V3 architecture, least-privilege permissions, and Chrome Web Store publishing guidance."
+        }
+      ]
+    }
+  },
+  "githubIdentity": "cd94ad3b3de0a72731710b997fb6a7fea19d46d7f10958598abaf2de7e532bf4",
+  "qualityDigest": "ff0fc18e844a3e55143cb2cedee516a3d3c799ff39fa32c71a82ed246ea8008a"
+}

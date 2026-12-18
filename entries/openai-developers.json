@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "openai-developers",
+  "order": 15,
+  "name": "OpenAI Developers",
+  "summary": "Search and read official OpenAI API documentation, SDK guides, and OpenAPI endpoint specs directly in chat.",
+  "description": "Connect to OpenAI's official public remote MCP server (https://developers.openai.com/mcp) to search and fetch up-to-date documentation from developers.openai.com, platform.openai.com, and learn.chatgpt.com, plus inspect official OpenAPI specs with zero authentication required.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "官方免登录远程 MCP 服务，添加后直接连接 https://developers.openai.com/mcp，可实时检索最新 Responses API、Agents SDK、Realtime API 与 OpenAPI 规范。",
+  "examplePrompts": [
+    "查一下 OpenAI Responses API 最新流式工具调用参数和返回事件格式",
+    "拉取 /v1/responses 的官方 OpenAPI 规范并生成 TypeScript 请求类型",
+    "对比 OpenAI Agents SDK 和 Realtime API 的适用场景与最新示例代码"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程文档 MCP",
+      "detail": "直连 https://developers.openai.com/mcp，免登录检索 OpenAI 官方文档与 OpenAPI 规范"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "search_openai_docs / fetch_openai_doc",
+      "summary": "按关键词检索 OpenAI 官方文档并拉取完整 Markdown 原文（支持按锚点定位章节）。"
+    },
+    {
+      "name": "list_api_endpoints / get_openapi_spec",
+      "summary": "列出官方 OpenAPI 接口路径并按语言提取权威接口定义与代码示例。"
+    }
+  ],
+  "author": "OpenAI",
+  "homepageUrl": "https://developers.openai.com",
+  "repositoryUrl": "https://developers.openai.com/mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "openai-developers",
+    "name": "OpenAI Developers",
+    "url": "https://developers.openai.com/mcp"
+  },
+  "packageIds": [
+    "openai-developers"
+  ],
+  "iconGlyph": "openai",
+  "iconAccent": "#111111",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Official zero-auth remote MCP service. Connects directly to https://developers.openai.com/mcp for live lookup of Responses API, Agents SDK, Realtime API, and OpenAPI specs.",
+      "examplePrompts": [
+        "Look up the latest streaming tool-call parameters and event payloads in the OpenAI Responses API",
+        "Fetch the official OpenAPI specification for /v1/responses and generate TypeScript request types",
+        "Compare use cases and current code examples for the OpenAI Agents SDK and Realtime API"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote Docs MCP",
+          "detail": "Connects directly to https://developers.openai.com/mcp for zero-auth lookup of official OpenAI docs and OpenAPI specs"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "search_openai_docs / fetch_openai_doc",
+          "summary": "Search official OpenAI documentation by keyword and fetch full Markdown pages (with section anchor targeting)."
+        },
+        {
+          "name": "list_api_endpoints / get_openapi_spec",
+          "summary": "List official OpenAPI endpoints and extract authoritative schemas and language-specific examples."
+        }
+      ]
+    }
+  }
+}

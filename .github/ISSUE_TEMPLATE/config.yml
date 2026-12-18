@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📦 插件上架投稿指南 · Submit a Plugin via PR"
+    url: https://github.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/blob/main/CONTRIBUTING.md
+    about: "查看如何通过 Pull Request 或 hbs-plugin Topic 上架与更新插件。 / Learn how to publish or update a plugin."
+  - name: "🧩 插件开发与交流 · HBS Discussions (Extensions)"
+    url: https://github.com/MaoWuStudio/HBS/discussions
+    about: "前往鸿宝书主仓讨论区交流插件、MCP、技能与主题开发。 / Discuss plugins, MCP servers, skills, and themes."
+  - name: "📖 官网插件说明与文档 · Official Plugin Docs"
+    url: https://maowu.studio/docs.html#plugins
+    about: "了解鸿宝书插件能力扩展点与安装使用方式。 / Explore HBS plugin capabilities and documentation."
+  - name: "🔒 安全漏洞私密上报 · Report a Security Vulnerability"
+    url: https://github.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/security/advisories/new
+    about: "私下提交插件或市场相关的敏感安全证据（或发邮件至 security@maowu.studio）。 / Report security evidence privately."

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "huggingface",
+  "order": 17,
+  "name": "Hugging Face",
+  "summary": "Search and inspect Hugging Face models, datasets, Spaces, daily AI papers, and Hub documentation via the official MCP server.",
+  "description": "Connect to Hugging Face's official hosted remote MCP server (https://huggingface.co/mcp) to explore open-source models, datasets, Spaces, and trending daily papers directly in chat with zero authentication required.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "官方免登录远程 MCP 服务，添加后即可匿名检索公开模型、数据集、每日论文与 Spaces；如需更高额度或访问私有仓库与 Jobs，可在连接配置中将地址改为 https://huggingface.co/mcp?login 完成账号授权。",
+  "examplePrompts": [
+    "在 Hugging Face 上搜一下最近热门的 7B–14B 开源代码模型并对比参数与协议",
+    "查看今天 Hugging Face Daily Papers 上热度最高的几篇多模态论文并总结核心方法",
+    "查找适合中文 RAG 评测的公开数据集并读取其 README 与数据结构说明"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://huggingface.co/mcp，免登录检索开源模型、数据集、Spaces、每日论文与 Hub 文档"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "hf_fs",
+      "summary": "浏览与检索 Hugging Face Hub 上的模型、数据集、Spaces、合集、每日论文与仓库文档内容。"
+    },
+    {
+      "name": "hf_whoami",
+      "summary": "检查当前连接会话的账号与组织访问状态（公开检索默认无需登录）。"
+    }
+  ],
+  "author": "Hugging Face",
+  "homepageUrl": "https://huggingface.co",
+  "repositoryUrl": "https://huggingface.co/mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "huggingface",
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/mcp"
+  },
+  "packageIds": [
+    "huggingface"
+  ],
+  "iconGlyph": "huggingface",
+  "iconAccent": "#FF9D0B",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Official zero-auth remote MCP service for anonymous search across public models, datasets, Daily Papers, and Spaces; for higher rate limits or private repos and Jobs, switch the URL to https://huggingface.co/mcp?login in connection settings.",
+      "examplePrompts": [
+        "Search trending 7B–14B open-weight coding models on Hugging Face and compare parameters and licenses",
+        "Check the top multimodal papers on Hugging Face Daily Papers today and summarize their core methods",
+        "Find public datasets suitable for multilingual RAG evaluation and inspect their README and schema"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://huggingface.co/mcp for zero-auth search across open models, datasets, Spaces, Daily Papers, and Hub docs"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "hf_fs",
+          "summary": "Browse and search models, datasets, Spaces, collections, Daily Papers, and repository docs on Hugging Face Hub."
+        },
+        {
+          "name": "hf_whoami",
+          "summary": "Inspect account and organization access status for the current session (public search requires no sign-in)."
+        }
+      ]
+    }
+  }
+}

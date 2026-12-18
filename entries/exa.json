@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "exa",
+  "order": 3,
+  "name": "Exa",
+  "summary": "AI-native semantic web search and full-page Markdown fetching via Exa's official remote MCP server.",
+  "description": "Connect to Exa's official hosted remote MCP server (https://mcp.exa.ai/mcp) to run semantic web search (web_search_exa) and extract clean full-page Markdown (web_fetch_exa) with zero authentication required.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "官方免登录远程 MCP 服务，添加后直接连接 https://mcp.exa.ai/mcp，可立即为任意模型补充实时联网搜索与网页正文提取能力。",
+  "examplePrompts": [
+    "用 Exa 搜索最近一周关于 React Compiler 生产环境实践的技术文章并汇总要点",
+    "抓取这几篇英文技术博客的完整正文，整理成结构化对比表",
+    "检索这个开源项目最近的架构演进讨论与大版本发布说明"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.exa.ai/mcp，免登录提供语义联网搜索与网页 Markdown 正文提取"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "web_search_exa",
+      "summary": "按语义意图检索全网最新网页、技术文档、博客与公开公司/人物资料。"
+    },
+    {
+      "name": "web_fetch_exa",
+      "summary": "批量抓取指定 URL 的完整网页内容并转为干净 Markdown。"
+    }
+  ],
+  "author": "Exa",
+  "homepageUrl": "https://exa.ai",
+  "repositoryUrl": "https://github.com/exa-labs/exa-mcp-server",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "exa",
+    "name": "Exa",
+    "url": "https://mcp.exa.ai/mcp"
+  },
+  "packageIds": [
+    "exa"
+  ],
+  "iconGlyph": "exa",
+  "iconAccent": "#1F40ED",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Official zero-auth remote MCP service. Connects directly to https://mcp.exa.ai/mcp once added to give any model live web search and clean page extraction.",
+      "examplePrompts": [
+        "Use Exa to search technical articles from the past week about React Compiler in production and summarize key takeaways",
+        "Fetch the full text of these technical blog posts and organize them into a structured comparison table",
+        "Search recent architecture discussions and major release notes for this open-source project"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.exa.ai/mcp for zero-auth semantic web search and Markdown content extraction"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "web_search_exa",
+          "summary": "Search live web pages, technical docs, blogs, and public company or people profiles by semantic intent."
+        },
+        {
+          "name": "web_fetch_exa",
+          "summary": "Batch-extract full page content from target URLs as clean Markdown."
+        }
+      ]
+    }
+  }
+}

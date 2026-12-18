@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "supabase",
+  "order": 25,
+  "name": "Supabase",
+  "summary": "Official Supabase agent skills and remote MCP server for Postgres, Auth, Edge Functions, and RLS.",
+  "description": "Official Supabase agent skills paired with the hosted Supabase MCP server (https://mcp.supabase.com/mcp) covering Database, Auth, Edge Functions, Realtime, Storage, migrations, security audits, and Postgres performance best practices.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "包内开发技能安装即生效；同时自动挂载官方远程 Supabase MCP，访问线上项目与数据库时通过浏览器完成 Supabase OAuth 授权。",
+  "examplePrompts": [
+    "帮我为多租户工作区设计 Postgres 表结构和严谨的 RLS 策略",
+    "查询我当前 Supabase 项目的表结构与最近一次迁移记录",
+    "检查这段 Supabase SSR 鉴权中间件有没有 Cookie 刷新漏洞"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.supabase.com/mcp，管理项目、执行只读查询、查看表结构与日志"
+    },
+    {
+      "label": "官方技能集",
+      "detail": "覆盖 Postgres Schema 建模、RLS 权限隔离、SSR Auth、Realtime 与 Edge Functions"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Database, Migrations & Logs",
+      "summary": "通过远程 MCP 检查表结构、迁移状态、安全顾问与 Edge Functions 运行日志。"
+    },
+    {
+      "name": "Postgres & RLS Best Practices",
+      "summary": "自动核查索引性能、策略下推以及行级安全边界，避免误放行全表读写。"
+    }
+  ],
+  "author": "Supabase",
+  "homepageUrl": "https://supabase.com/docs",
+  "repositoryUrl": "https://github.com/supabase/agent-skills",
+  "source": {
+    "kind": "github",
+    "repository": "supabase/agent-skills",
+    "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+  },
+  "pluginName": "supabase",
+  "packageIds": [
+    "supabase",
+    "supabase-agent-skills",
+    "supabase.agent-skills"
+  ],
+  "mcpOverrides": [
+    {
+      "serverKey": "supabase",
+      "url": "https://mcp.supabase.com/mcp"
+    }
+  ],
+  "iconGlyph": "supabase",
+  "iconAccent": "#10B981",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Bundled developer skills take effect immediately and mount the official remote Supabase MCP; accessing live projects and databases completes Supabase OAuth in your browser.",
+      "examplePrompts": [
+        "Design a Postgres schema and strict RLS policies for a multi-tenant workspace",
+        "Inspect table schemas and the latest migration history in my current Supabase project",
+        "Audit this Supabase SSR auth middleware for cookie refresh bugs"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.supabase.com/mcp to manage projects, run read-only queries, and inspect schemas and logs"
+        },
+        {
+          "label": "Official Skill Pack",
+          "detail": "Covers Postgres schema modeling, RLS tenant isolation, SSR Auth, Realtime, and Edge Functions"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Database, Migrations & Logs",
+          "summary": "Inspect table schemas, migration states, security advisors, and Edge Function logs over remote MCP."
+        },
+        {
+          "name": "Postgres & RLS Best Practices",
+          "summary": "Verify index performance, policy pushdown, and row-level security boundaries to prevent accidental full-table exposure."
+        }
+      ]
+    }
+  },
+  "githubIdentity": "5a211df4be0da708118f954e156836c1bae6879b0d51e9f6bfa5def707e83f7f",
+  "qualityDigest": "cc302c0b2ffe6b8b0ff8b59eb4c8dcee47f72f187b6d4c67aa2ae12e358cf717"
+}

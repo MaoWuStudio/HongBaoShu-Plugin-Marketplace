@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "linear",
+  "order": 36,
+  "name": "Linear",
+  "summary": "Connect to Linear's official remote MCP server to find, create, and update issues, projects, and comments.",
+  "description": "Connect directly to Linear's hosted Streamable HTTP MCP server (https://mcp.linear.app/mcp) to search, create, and update issues, projects, cycles, and comments.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将直接写入 Linear 标准远程 MCP 地址并引导通过浏览器完成 OAuth 授权。",
+  "examplePrompts": [
+    "列出当前迭代周期里分配给我的高优先级 Linear Issue",
+    "根据这个需求文档在 Linear 里拆成可执行的子任务",
+    "把这个 Bug 修复的改动总结同步评论到对应的 Linear 单里"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 Linear 官方托管的 https://mcp.linear.app/mcp，读写 Issue、Project、Cycle 与评论"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Issue Search & Triage",
+      "summary": "按负责人、状态、标签与迭代周期检索 Issue 详情与关联上下文。"
+    },
+    {
+      "name": "Create & Update Issues",
+      "summary": "在开发流中直接拆分子任务、更新状态并记录实现摘要。"
+    }
+  ],
+  "author": "Linear",
+  "homepageUrl": "https://linear.app/docs/mcp",
+  "repositoryUrl": "https://linear.app/docs/mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "linear",
+    "name": "Linear",
+    "url": "https://mcp.linear.app/mcp"
+  },
+  "packageIds": [
+    "linear"
+  ],
+  "iconGlyph": "linear",
+  "iconAccent": "#4F46E5",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this configures the standard remote Linear MCP URL and guides you through browser OAuth authorization.",
+      "examplePrompts": [
+        "List high-priority Linear issues assigned to me in the current cycle",
+        "Break this requirements doc into actionable subtasks in Linear",
+        "Post a summary comment of this bug fix to the corresponding Linear issue"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to Linear's official https://mcp.linear.app/mcp to read and write Issues, Projects, Cycles, and comments"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Issue Search & Triage",
+          "summary": "Query issue details and linked context by assignee, state, label, and cycle."
+        },
+        {
+          "name": "Create & Update Issues",
+          "summary": "Break down subtasks, update states, and post implementation summaries directly from your dev flow."
+        }
+      ]
+    }
+  }
+}

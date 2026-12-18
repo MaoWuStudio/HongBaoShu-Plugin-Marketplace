@@ -1,0 +1,24 @@
+name: 插件处置申诉
+description: 请维护者复核暂停分发或下架决定，申诉本身不会自动恢复插件。
+title: "[申诉] "
+labels: ["appeal"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID
+    validations:
+      required: true
+  - type: input
+    id: case_number
+    attributes:
+      label: 原举报编号或处置提交
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: 说明与修复依据
+      description: 仅提供可公开核实的内容，不要包含隐私、密钥或敏感安全证据。
+    validations:
+      required: true

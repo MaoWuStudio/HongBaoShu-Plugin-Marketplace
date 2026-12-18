@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "chrome-devtools-mcp",
+  "order": 10,
+  "name": "Chrome DevTools",
+  "summary": "Reliable Chrome automation, debugging, and performance analysis for AI agents.",
+  "description": "Reliable Chrome automation, debugging, and performance analysis for AI agents using Chrome DevTools and Puppeteer.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · Node.js",
+  "prerequisiteNote": "直接通过标准 stdio MCP 配置在本机按需拉起 npx -y chrome-devtools-mcp@1.16.0，需本机已安装 Node.js 与 Chrome 浏览器。",
+  "examplePrompts": [
+    "打开本地预览页，排查控制台报错和失败的网络请求",
+    "录制当前页面的 LCP 性能追踪并找出首屏最慢的资源",
+    "检查这个弹窗组件的无障碍焦点顺序和对比度问题"
+  ],
+  "includedItems": [
+    {
+      "label": "标准本地 MCP 服务",
+      "detail": "通过 npx 按需运行 chrome-devtools-mcp，支持 DOM、Console、Network 与 Performance 诊断"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "list_network_requests / list_console_messages",
+      "summary": "抓取页面网络请求状态码、响应头与控制台日志，快速定位前后端联调错误。"
+    },
+    {
+      "name": "performance_start_trace",
+      "summary": "录制真实浏览器加载与交互性能轨迹，分析 LCP、长任务与重排瓶颈。"
+    }
+  ],
+  "author": "Chrome DevTools Team",
+  "homepageUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "repositoryUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "source": {
+    "kind": "mcp-stdio",
+    "serverKey": "chrome-devtools",
+    "name": "Chrome DevTools",
+    "command": "npx",
+    "args": [
+      "-y",
+      "chrome-devtools-mcp@1.16.0"
+    ]
+  },
+  "packageIds": [
+    "chrome-devtools-mcp"
+  ],
+  "iconGlyph": "devtools",
+  "iconAccent": "#2563EB",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Node.js",
+      "prerequisiteNote": "Launches npx -y chrome-devtools-mcp@1.16.0 locally on demand via standard stdio MCP. Requires Node.js and Google Chrome installed on your machine.",
+      "examplePrompts": [
+        "Open the local preview page and diagnose console errors and failed network requests",
+        "Record an LCP performance trace on the current page and identify the slowest above-the-fold resource",
+        "Audit keyboard focus order and color contrast issues on this modal dialog component"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Local MCP Service",
+          "detail": "Runs chrome-devtools-mcp on demand via npx for DOM, Console, Network, and Performance diagnostics"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "list_network_requests / list_console_messages",
+          "summary": "Inspect network status codes, response headers, and console logs to pinpoint frontend/backend integration bugs."
+        },
+        {
+          "name": "performance_start_trace",
+          "summary": "Record real browser load and interaction traces to analyze LCP, long tasks, and layout thrashing."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "neon",
+  "order": 28,
+  "name": "Neon",
+  "summary": "Manage Serverless Postgres projects, branches, migrations, and SQL queries via the official Neon MCP server.",
+  "description": "Connect to Neon's official remote MCP server (https://mcp.neon.tech/mcp) to inspect Postgres projects, create isolated database branches for testing, run SQL queries, and safely prepare schema migrations.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Neon 官方远程 MCP 端点并通过浏览器完成 Neon 账号 OAuth 授权。",
+  "examplePrompts": [
+    "列出我 Neon 账号里的 Postgres 项目与当前分支状态",
+    "创建一个临时数据库分支，测试这份 SQL 迁移脚本有没有锁表或兼容问题",
+    "帮我分析这条慢查询的执行计划并建议合适索引"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.neon.tech/mcp，管理 Serverless Postgres 项目、分支与安全迁移"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Branching & Projects",
+      "summary": "列出与创建隔离的数据库分支，在不影响生产库的前提下验证 Schema 变更。"
+    },
+    {
+      "name": "SQL & Migration Helper",
+      "summary": "执行只读排查查询、检查执行计划并生成安全的增量迁移方案。"
+    }
+  ],
+  "author": "Neon",
+  "homepageUrl": "https://neon.tech",
+  "repositoryUrl": "https://neon.tech/docs/ai/neon-mcp-server",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "neon",
+    "name": "Neon",
+    "url": "https://mcp.neon.tech/mcp"
+  },
+  "packageIds": [
+    "neon"
+  ],
+  "iconGlyph": "neon",
+  "iconAccent": "#00E599",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Neon remote MCP endpoint and completes Neon account OAuth in your browser.",
+      "examplePrompts": [
+        "List Postgres projects and active database branches in my Neon account",
+        "Create an ephemeral database branch and test this SQL migration for table locks or compatibility issues",
+        "Analyze the execution plan for this slow query and recommend appropriate indexes"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.neon.tech/mcp to manage Serverless Postgres projects, branches, and safe migrations"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Branching & Projects",
+          "summary": "List and create isolated database branches to validate schema changes without touching production."
+        },
+        {
+          "name": "SQL & Migration Helper",
+          "summary": "Run read-only diagnostic queries, inspect EXPLAIN plans, and craft safe incremental migrations."
+        }
+      ]
+    }
+  }
+}

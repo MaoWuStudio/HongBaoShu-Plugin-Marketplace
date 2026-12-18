@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "paypal",
+  "order": 31,
+  "name": "PayPal",
+  "summary": "Manage orders, invoices, subscriptions, disputes, and payment integrations via the official PayPal MCP server.",
+  "description": "Connect to PayPal's official remote MCP server (https://mcp.paypal.com/mcp) with browser OAuth sign-in to inspect orders and transactions, draft invoices, review disputes, and assist with Checkout integration.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 PayPal 官方远程 MCP 端点（https://mcp.paypal.com/mcp）并引导通过浏览器完成 PayPal 账号 OAuth 授权。",
+  "examplePrompts": [
+    "查询最近 7 天的 PayPal 交易与订单状态并汇总退款异常",
+    "帮我起草一张包含项目明细的 PayPal 发票草稿并核对税率字段",
+    "结合 PayPal Orders v2 API 帮我检查这段服务端下单与回调验签代码"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.paypal.com/mcp（OAuth 授权），查询订单、发票、订阅与交易流水"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Orders, Invoices & Transactions",
+      "summary": "查询订单与交易记录，创建与管理客户发票和收款链接。"
+    },
+    {
+      "name": "Subscriptions & Disputes",
+      "summary": "查看订阅计划、账单周期与争议工单上下文，辅助客服与对账排查。"
+    }
+  ],
+  "author": "PayPal",
+  "homepageUrl": "https://developer.paypal.com",
+  "repositoryUrl": "https://mcp.paypal.com",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "paypal",
+    "name": "PayPal",
+    "url": "https://mcp.paypal.com/mcp"
+  },
+  "packageIds": [
+    "paypal"
+  ],
+  "iconGlyph": "paypal",
+  "iconAccent": "#0070BA",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official PayPal remote MCP endpoint (https://mcp.paypal.com/mcp) and guides you through browser OAuth authorization.",
+      "examplePrompts": [
+        "Query PayPal transactions and order statuses from the past 7 days and summarize refund anomalies",
+        "Draft an itemized PayPal invoice and verify tax fields",
+        "Review this server-side order creation and webhook verification code against the PayPal Orders v2 API"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.paypal.com/mcp (OAuth) to inspect orders, invoices, subscriptions, and transactions"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Orders, Invoices & Transactions",
+          "summary": "Query order and transaction records, and create or manage customer invoices and payment links."
+        },
+        {
+          "name": "Subscriptions & Disputes",
+          "summary": "Inspect subscription plans, billing cycles, and dispute context to assist support and reconciliation."
+        }
+      ]
+    }
+  }
+}

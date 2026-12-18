@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/StarSkyChiba638/HongBaoShu-Plugin-Marketplace/schema/catalog-entry.v1.schema.json",
+  "title": "HBS Plugin Marketplace Entry (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "summary",
+    "description",
+    "category",
+    "capabilities",
+    "authMode",
+    "authBadge",
+    "author",
+    "homepageUrl",
+    "repositoryUrl",
+    "source",
+    "packageIds",
+    "iconAccent"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "qualityDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "githubIdentity": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Internal upstream identity fingerprint recorded by marketplace review and omitted from the distributed catalog."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$",
+      "description": "Unique lowercase slug; must match the filename entries/<id>.json."
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional deterministic display rank (lower numbers appear first)."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "category": {
+      "type": "string",
+      "enum": ["coding-dev-tools", "creative", "cloud-hosting", "productivity-collab", "appearance-themes", "workbench-apps", "prompts-personas", "channels-automation"]
+    },
+    "featured": { "type": "boolean" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["MCP", "Skill", "应用", "主题", "皮肤", "语言包", "提示词", "渠道适配"]
+      }
+    },
+    "authMode": {
+      "type": "string",
+      "enum": ["none", "oauth", "local-app", "api-key"]
+    },
+    "authBadge": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "prerequisiteNote": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "credentialSetup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "hint": { "type": "string", "minLength": 1, "maxLength": 600 }
+      }
+    },
+    "examplePrompts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+    },
+    "includedItems": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "detail"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "detail": { "type": "string", "minLength": 1, "maxLength": 600 }
+        }
+      }
+    },
+    "highlightedTools": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "summary"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+          "example": { "type": "string", "minLength": 1, "maxLength": 800 }
+        }
+      }
+    },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "previewUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "homepageUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "repositoryUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "repository"],
+          "properties": {
+            "kind": { "const": "github" },
+            "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+            "ref": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "subdirectory": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "plugin": { "type": "string", "minLength": 1, "maxLength": 120 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "url"],
+          "properties": {
+            "kind": { "const": "zip" },
+            "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "subdirectory": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "plugin": { "type": "string", "minLength": 1, "maxLength": 120 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "directory"],
+          "properties": {
+            "kind": { "const": "hosted-plugin" },
+            "directory": { "type": "string", "pattern": "^plugins/[a-z0-9][a-z0-9-]{1,62}$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "serverKey", "name", "url"],
+          "properties": {
+            "kind": { "const": "mcp-http" },
+            "serverKey": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+            "httpHeaders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["key", "value"],
+                "properties": {
+                  "key": { "type": "string", "minLength": 1, "maxLength": 120 },
+                  "value": { "type": "string", "maxLength": 500 }
+                }
+              }
+            },
+            "authentication": { "type": "object" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "serverKey", "name", "command", "args"],
+          "properties": {
+            "kind": { "const": "mcp-stdio" },
+            "serverKey": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "command": { "type": "string", "enum": ["npx", "uvx", "node", "python", "python3"] },
+            "args": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+            },
+            "env": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "pluginName": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "packageIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "mcpOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url"],
+        "properties": {
+          "serverKey": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    },
+    "companionMcp": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "serverKey", "name", "url"],
+        "properties": {
+          "kind": { "const": "mcp-http" },
+          "serverKey": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "httpHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "value"],
+              "properties": {
+                "key": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "value": { "type": "string", "maxLength": 500 }
+              }
+            }
+          },
+          "authentication": { "type": "object" }
+        }
+      }
+    },
+    "iconGlyph": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "iconUrl": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Repository-relative path under icons/ (e.g. icons/my-plugin.svg) or HTTPS image URL."
+    },
+    "iconAccent": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "i18n": {
+      "type": "object",
+      "description": "Optional localized text overrides keyed by BCP-47 locale (e.g. en-US, zh-CN, ja-JP).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "authBadge": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "prerequisiteNote": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "credentialSetup": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "hint": { "type": "string", "minLength": 1, "maxLength": 600 }
+            }
+          },
+          "examplePrompts": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+          },
+          "includedItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "detail"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+                "detail": { "type": "string", "minLength": 1, "maxLength": 600 }
+              }
+            }
+          },
+          "highlightedTools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "summary"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+                "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+                "example": { "type": "string", "minLength": 1, "maxLength": 800 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

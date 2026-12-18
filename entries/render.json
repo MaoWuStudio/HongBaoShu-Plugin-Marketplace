@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "render",
+  "order": 29,
+  "name": "Render",
+  "summary": "Deploy and troubleshoot web services, background workers, Postgres databases, and logs via the official Render MCP server.",
+  "description": "Connect to Render's official remote MCP server (https://mcp.render.com/mcp) using a Render API Key stored in the Host encrypted keychain to inspect services, review deploy and runtime logs, query metrics, and manage Postgres databases.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "api-key",
+  "authBadge": "需访问令牌 (API Key)",
+  "prerequisiteNote": "添加后将配置 Render 官方远程 MCP（Authorization: Bearer）并打开连接窗口，点击「填写密钥」录入一次 Render API Key（仅保存在系统加密凭据库，不会明文落盘）。",
+  "credentialSetup": {
+    "label": "创建 Render API Key",
+    "url": "https://dashboard.render.com/u/settings#api-keys",
+    "hint": "在 Render 账户设置中创建 API Key 后复制 rnd_... 直接粘贴，无需填写 Bearer 前缀。"
+  },
+  "examplePrompts": [
+    "列出我 Render 账号下所有线上服务，检查最近一次构建或运行报错日志",
+    "查看生产 API 服务的 CPU/内存指标趋势并定位高延迟时段",
+    "检查我的 Render Postgres 实例状态与连接参数配置"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.render.com/mcp，使用系统安全库托管的 API Key 管理服务、日志与数据库"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Services, Deploys & Logs",
+      "summary": "列出托管服务与部署历史，拉取实时构建与运行日志定位线上异常。"
+    },
+    {
+      "name": "Metrics & Managed Postgres",
+      "summary": "查询服务资源指标、环境变量配置以及托管 Postgres/Key Value 实例状态。"
+    }
+  ],
+  "author": "Render",
+  "homepageUrl": "https://render.com",
+  "repositoryUrl": "https://render.com/docs/mcp-server",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "render",
+    "name": "Render",
+    "url": "https://mcp.render.com/mcp",
+    "authentication": {
+      "type": "header",
+      "headerName": "Authorization",
+      "prefix": "Bearer "
+    }
+  },
+  "packageIds": [
+    "render"
+  ],
+  "iconGlyph": "render",
+  "iconAccent": "#0D0D0D",
+  "i18n": {
+    "en-US": {
+      "authBadge": "API Key Required",
+      "prerequisiteNote": "Configures the official Render remote MCP (Authorization: Bearer) and opens the connection dialog. Click \"Enter Key\" once to save your Render API Key (stored encrypted in your OS keychain, never written in plaintext).",
+      "credentialSetup": {
+        "label": "Create Render API Key",
+        "hint": "Create an API key in Render Account Settings and paste rnd_... directly without the Bearer prefix."
+      },
+      "examplePrompts": [
+        "List all live services in my Render account and check recent build or runtime error logs",
+        "Inspect CPU and memory metric trends for our production API service and identify high-latency windows",
+        "Check the status and connection parameters of my Render Postgres instance"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.render.com/mcp using an OS-keychain API key to manage services, logs, and databases"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Services, Deploys & Logs",
+          "summary": "List hosted services and deploy history, and stream build or runtime logs to diagnose live incidents."
+        },
+        {
+          "name": "Metrics & Managed Postgres",
+          "summary": "Query service resource metrics, environment variables, and managed Postgres / Key Value instance states."
+        }
+      ]
+    }
+  }
+}

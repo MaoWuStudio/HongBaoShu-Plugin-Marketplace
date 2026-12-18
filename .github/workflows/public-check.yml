@@ -1,0 +1,34 @@
+name: Public marketplace check
+
+on:
+  public:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository_id == '1479064779' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: HBS reviewer confirmed
+        id: reviewer
+        if: >-
+          github.repository_id == '1479064779' && github.ref == 'refs/heads/main' &&
+          github.event.repository.private == false && vars.HBS_PAUSE_PUBLICATION != 'true' &&
+          vars.HBS_REVIEWER_ID == '255809315'
+        run: echo "Configured reviewer matches the designated account."
+      - name: HBS moderation enabled
+        if: steps.reviewer.outcome == 'success' && vars.HBS_MODERATION == 'true'
+        run: echo "Report handling is enabled."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Exercise submissions and moderation with isolated fixtures
+        run: npm run simulate
+      - name: Verify the published catalog without credentials
+        run: node scripts/check-public.mjs

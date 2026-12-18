@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "canva",
+  "order": 6,
+  "name": "Canva",
+  "summary": "Create, edit, review, resize, and brand-check Canva designs with the official Canva MCP server.",
+  "description": "Connect to Canva's official remote MCP server (https://mcp.canva.com/mcp) to search your designs, generate new graphics and presentations, autofill brand templates, and export shareable design links.",
+  "category": "creative",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将写入 Canva 标准远程 MCP 地址并引导通过浏览器完成 Canva 账号 OAuth 授权。",
+  "examplePrompts": [
+    "帮我在 Canva 里新建一份产品发布宣讲 PPT 草稿，包含封面和 5 页核心卖点",
+    "搜索我账号里最近的活动海报设计，帮我生成竖版社媒尺寸变体",
+    "根据这份活动文案套用我的品牌模板生成一张宣传配图"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.canva.com/mcp，检索、生成、编辑与导出 Canva 设计稿"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "generate_design / create_design",
+      "summary": "按主题、比例与风格要求直接生成可编辑的 Canva 海报、演示文稿或社媒素材。"
+    },
+    {
+      "name": "search_designs / export_design",
+      "summary": "搜索已有设计稿与品牌模板，查看内容并导出对应格式或编辑链接。"
+    }
+  ],
+  "author": "Canva",
+  "homepageUrl": "https://www.canva.com",
+  "repositoryUrl": "https://www.canva.dev/docs/connect/",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "canva",
+    "name": "Canva",
+    "url": "https://mcp.canva.com/mcp"
+  },
+  "packageIds": [
+    "canva"
+  ],
+  "iconGlyph": "canva",
+  "iconAccent": "#00C4CC",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this configures the standard remote Canva MCP URL and guides you through Canva account OAuth in your browser.",
+      "examplePrompts": [
+        "Create a product launch presentation draft in Canva with a cover and 5 key-highlight slides",
+        "Search recent event poster designs in my account and generate vertical social-media size variants",
+        "Generate a promotional graphic from this campaign copy using my brand template"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.canva.com/mcp to search, generate, edit, and export Canva designs"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "generate_design / create_design",
+          "summary": "Generate editable Canva posters, presentations, or social assets matching your topic, aspect ratio, and style."
+        },
+        {
+          "name": "search_designs / export_design",
+          "summary": "Search existing designs and brand templates, inspect contents, and export files or edit links."
+        }
+      ]
+    }
+  }
+}

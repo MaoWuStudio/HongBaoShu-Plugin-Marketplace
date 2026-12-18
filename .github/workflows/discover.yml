@@ -1,0 +1,104 @@
+name: Discover HBS plugins
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-discovery
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: HBS reviewer confirmed
+        id: reviewer
+        if: >-
+          github.repository_id == '1479064779' && github.ref == 'refs/heads/main' &&
+          github.event.repository.private == false && vars.HBS_PAUSE_PUBLICATION != 'true' &&
+          vars.HBS_REVIEWER_ID == '255809315'
+        run: echo "Configured reviewer matches the designated account."
+      - name: HBS moderation enabled
+        if: steps.reviewer.outcome == 'success' && vars.HBS_MODERATION == 'true'
+        run: echo "Report handling is enabled."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Inspect public GitHub metadata without executing plugins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run discover
+      - name: Build ranking preview with the current catalog
+        run: npm run build:hot
+      - name: Inspect queue and recent workflow failures
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/operations.mjs monitor
+      - name: Save review queue and metrics for maintainers
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: discovery
+          include-hidden-files: true
+          path: |
+            .tmp/discovery/health.json
+            .tmp/discovery/review.json
+            .tmp/discovery/metrics.json
+            .tmp/discovery/preview/hot.v1.json
+          if-no-files-found: error
+
+  submissions:
+    needs: scan
+    if: >-
+      github.repository == 'MaoWuStudio/HongBaoShu-Plugin-Marketplace' &&
+      github.ref == 'refs/heads/main' && github.event.repository.private == false &&
+      vars.HBS_PAUSE_PUBLICATION != 'true' &&
+      (vars.HBS_AUTO_PR == 'true' || vars.HBS_AUTO_MERGE == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: discovery
+          path: .tmp/discovery
+      - name: Mint a short-lived token for this repository only
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.HBS_MARKET_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HBS_MARKET_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Reconcile immutable submissions from this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HBS_MARKET_TOKEN: ${{ steps.bot.outputs.token }}
+          HBS_BOT_SLUG: ${{ steps.bot.outputs.app-slug }}
+          HBS_AUTO_PR: ${{ vars.HBS_AUTO_PR }}
+          HBS_AUTO_MERGE: ${{ vars.HBS_AUTO_MERGE }}
+          HBS_REVIEWER_ID: ${{ vars.HBS_REVIEWER_ID }}
+        run: node scripts/submissions.mjs

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "android-cli",
+  "order": 21,
+  "name": "Android CLI",
+  "summary": "Core tools and knowledge required to develop for Android.",
+  "description": "Build Android apps more efficiently with Android CLI. Create Android projects, run apps, manage the SDK and virtual devices, inspect live device screens and UI hierarchies, and search Android documentation.",
+  "category": "coding-dev-tools",
+  "featured": true,
+  "capabilities": [
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · Android CLI",
+  "prerequisiteNote": "技能包安装即生效；执行设备与构建命令前，请先在本机安装 Google 官方 Android CLI（android）。",
+  "examplePrompts": [
+    "用 Android CLI 检查当前可用的模拟器，启动一台并安装运行当前项目",
+    "抓取当前运行中的 Android 模拟器截屏和 UI 视图层级帮我排查布局错位",
+    "分析打包生成的 APK / AAB 产物结构并指出可以瘦身的资源与依赖"
+  ],
+  "includedItems": [
+    {
+      "label": "Android CLI 技能",
+      "detail": "覆盖项目初始化、SDK/AVD 虚拟设备管理、APK 安装调试、UI 检查与官方文档检索"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "SDK & Emulator Management",
+      "summary": "通过 android CLI 检查与配置 Android SDK 组件、创建并启动虚拟设备。"
+    },
+    {
+      "name": "Live UI & Artifact Inspection",
+      "summary": "抓取真机或模拟器实时画面与视图层级，分析 APK/AAB/AAR 构建产物细节。"
+    }
+  ],
+  "author": "Google / Android",
+  "homepageUrl": "https://developer.android.com/tools/agents/android-cli",
+  "repositoryUrl": "https://github.com/android/android-cli-plugin",
+  "source": {
+    "kind": "github",
+    "repository": "android/android-cli-plugin",
+    "ref": "f5d5c3e69b0a59b32544aea94a3958efda54db6d"
+  },
+  "pluginName": "android-cli",
+  "packageIds": [
+    "android-cli"
+  ],
+  "iconGlyph": "android",
+  "iconAccent": "#3DDC84",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Android CLI",
+      "prerequisiteNote": "Skills take effect immediately on install; install Google's official Android CLI (android) locally before running device or build commands.",
+      "examplePrompts": [
+        "Check available emulators with Android CLI, boot one, and install and launch the current project",
+        "Capture a live screenshot and UI view hierarchy from the running Android emulator to debug layout misalignment",
+        "Analyze the packaged APK / AAB artifact breakdown and identify resources and dependencies to slim down"
+      ],
+      "includedItems": [
+        {
+          "label": "Android CLI Skill",
+          "detail": "Covers project scaffolding, SDK/AVD virtual device management, APK install & debugging, UI inspection, and official docs lookup"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "SDK & Emulator Management",
+          "summary": "Inspect and configure Android SDK components and create or launch virtual devices via the android CLI."
+        },
+        {
+          "name": "Live UI & Artifact Inspection",
+          "summary": "Capture live screens and view hierarchies from physical or virtual devices and inspect APK/AAB/AAR artifacts."
+        }
+      ]
+    }
+  },
+  "githubIdentity": "0bc827bdf4c3711c1bdce38fd6af214f92c4cba5c0acb35344f5760e9c34be9d",
+  "qualityDigest": "44f378fa00bc7202958328ca6c83fe7405d5c120434a6518ef5a8c67f555fda3"
+}

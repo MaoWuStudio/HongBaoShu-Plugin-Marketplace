@@ -1,0 +1,46 @@
+name: 插件推荐 / Recommend a Plugin
+description: 推荐一个官方或开源 MCP / Skill / HBS 插件加入鸿宝书插件市场
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        市场不收录以绕过 AI 安全限制为目的的插件、提示词或服务。请勿在 Issue 中粘贴此类提示词、凭据或私人数据。
+        Please do not submit tools that bypass AI safeguards or paste bypass prompts, credentials or private data.
+  - type: input
+    id: name
+    attributes:
+      label: 插件名称 / Plugin Name
+      placeholder: e.g. Context7
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: 官方仓库或文档链接 / Repository or Docs URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议分类 / Category
+      options:
+        - coding-dev-tools (编程与开发者工具)
+        - creative (创意)
+        - cloud-hosting (云托管与部署)
+        - productivity-collab (效率与协作)
+        - appearance-themes (外观与主题皮肤)
+        - workbench-apps (工作面与应用)
+        - prompts-personas (角色与提示词)
+        - channels-automation (渠道与自动化)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 简介与使用场景 / Summary & Use Cases
+      placeholder: 这个插件解决了什么问题？支持哪些核心工具或技能？
+    validations:
+      required: true

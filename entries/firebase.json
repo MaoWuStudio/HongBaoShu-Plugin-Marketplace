@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "firebase",
+  "order": 26,
+  "name": "Firebase",
+  "summary": "Official Firebase agent skills and MCP server for Firestore, Auth, Hosting, Cloud Functions, and security rules.",
+  "description": "Google's official Firebase plugin (firebase/agent-skills) combining agent skills with the local Firebase MCP server (firebase-tools mcp) to manage projects, Firestore schemas, security rules, Auth, and App Hosting.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP",
+    "Skill"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · Node.js",
+  "prerequisiteNote": "包内官方 Firebase 技能安装即生效；内置本地 MCP（npx firebase-tools mcp）依赖本机 Node.js，访问线上 Firebase 项目前请在本机完成 firebase login。",
+  "examplePrompts": [
+    "审计当前项目的 Firestore 安全规则并补齐多租户最小权限校验",
+    "帮我配置 Firebase Auth 登录集成并搭建本地 Emulator 联调环境",
+    "检查这个 Cloud Functions 触发器与 Firebase Hosting 重写路由配置"
+  ],
+  "includedItems": [
+    {
+      "label": "官方本地 MCP 服务",
+      "detail": "内置 firebase-tools mcp，管理 Firebase 项目、Firestore、Auth 与部署状态"
+    },
+    {
+      "label": "官方开发技能集",
+      "detail": "覆盖 Firestore 建模、安全规则审计、Firebase Auth、Functions 与 Hosting 实践"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Firestore & Security Rules",
+      "summary": "检查集合结构、生成并审计 Firestore 与 Storage 安全规则边界。"
+    },
+    {
+      "name": "Projects, Auth & Hosting",
+      "summary": "管理 Firebase 项目配置、身份认证集成与云函数/托管发布流程。"
+    }
+  ],
+  "author": "Google / Firebase",
+  "homepageUrl": "https://firebase.google.com",
+  "repositoryUrl": "https://github.com/firebase/agent-skills",
+  "source": {
+    "kind": "github",
+    "repository": "firebase/agent-skills",
+    "ref": "2b37ae267308d9d608b61ee04de775442c6e6560"
+  },
+  "packageIds": [
+    "firebase",
+    "firebase-agent-skills"
+  ],
+  "iconGlyph": "firebase",
+  "iconAccent": "#FFA000",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Node.js",
+      "prerequisiteNote": "Bundled official Firebase skills activate immediately; the built-in local MCP (npx firebase-tools mcp) requires Node.js and running firebase login locally before accessing live Firebase projects.",
+      "examplePrompts": [
+        "Audit Firestore security rules in this project and enforce least-privilege multi-tenant checks",
+        "Configure Firebase Auth sign-in integration and set up the local Emulator Suite",
+        "Review this Cloud Functions trigger and Firebase Hosting rewrite configuration"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Local MCP Service",
+          "detail": "Includes firebase-tools mcp to manage Firebase projects, Firestore, Auth, and deployment status"
+        },
+        {
+          "label": "Official Developer Skills",
+          "detail": "Covers Firestore modeling, security rule audits, Firebase Auth, Cloud Functions, and Hosting practices"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Firestore & Security Rules",
+          "summary": "Inspect collection structures and author or audit Firestore and Storage security rule boundaries."
+        },
+        {
+          "name": "Projects, Auth & Hosting",
+          "summary": "Manage Firebase project configuration, Auth integration, and Functions/Hosting release workflows."
+        }
+      ]
+    }
+  },
+  "githubIdentity": "4d1bb53850bd7a61efd2e9fe612e22538da46f0d9e8eb4f614a5a3b64ba8b8a9",
+  "qualityDigest": "8b252b0de6e8c8761726fd4801db6746df8cba888274350848c42edee80f8b28"
+}

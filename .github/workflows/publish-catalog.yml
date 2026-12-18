@@ -1,0 +1,94 @@
+name: Publish Static Marketplace Catalog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirm_drop_sha:
+        type: string
+        required: false
+        description: After manual removal review only, enter the full main SHA to acknowledge a large drop
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-marketplace-catalog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    if: github.ref == 'refs/heads/main' && vars.HBS_PAUSE_PUBLICATION != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: HBS reviewer confirmed
+        id: reviewer
+        if: >-
+          github.repository_id == '1479064779' && github.ref == 'refs/heads/main' &&
+          github.event.repository.private == false && vars.HBS_PAUSE_PUBLICATION != 'true' &&
+          vars.HBS_REVIEWER_ID == '255809315'
+        run: echo "Configured reviewer matches the designated account."
+      - name: HBS moderation enabled
+        if: steps.reviewer.outcome == 'success' && vars.HBS_MODERATION == 'true'
+        run: echo "Report handling is enabled."
+      - name: Checkout main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Validate entries and run tests
+        run: |
+          npm run validate
+          npm run test
+
+      - name: Collect public popularity metrics without checking out plugin repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/operations.mjs metrics
+
+      - name: Build static catalog bundle
+        env:
+          MARKETPLACE_BASE_URL: ${{ vars.MARKETPLACE_BASE_URL || 'https://raw.githubusercontent.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/catalog-dist' }}
+        run: npm run build:release -- --metrics .tmp/discovery/release-metrics.json
+      - name: Check previous snapshot and approved removals before replacing the distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HBS_MAX_DROP_PERCENT: ${{ vars.HBS_MAX_DROP_PERCENT }}
+          CONFIRM_DROP_SHA: ${{ inputs.confirm_drop_sha }}
+        run: node scripts/operations.mjs guard
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: marketplace-catalog-dist
+          path: dist/
+          retention-days: 30
+
+      - name: Publish dist to orphan branch catalog-dist
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git rev-parse --short HEAD)"
+          WORK_DIR="$(mktemp -d)"
+          cp -a dist/. "$WORK_DIR/"
+          cd "$WORK_DIR"
+          git init -b catalog-dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(catalog): publish static catalog from ${SOURCE_SHA}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$GITHUB_REF" != refs/heads/main || "$MAIN_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::Only the current main commit can publish the catalog."
+            exit 1
+          fi
+          git push --force origin catalog-dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

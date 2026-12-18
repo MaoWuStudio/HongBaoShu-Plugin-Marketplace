@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "deepwiki",
+  "order": 2,
+  "name": "DeepWiki",
+  "summary": "Explore architecture diagrams, structured wiki docs, and source answers for any public GitHub repository.",
+  "description": "Connect to Cognition's hosted DeepWiki MCP server (https://mcp.deepwiki.com/mcp) to inspect repository architecture, read generated documentation, and ask questions grounded in public GitHub codebases with zero authentication required.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · 远程 MCP",
+  "prerequisiteNote": "标准免登录远程 MCP 服务，添加后直接连接 https://mcp.deepwiki.com/mcp，可立即查询任意公开 GitHub 仓库的架构与源码文档。",
+  "examplePrompts": [
+    "用 DeepWiki 查一下 modelcontextprotocol/typescript-sdk 的核心架构和传输层实现",
+    "帮我对比 TanStack Query 和 SWR 在缓存失效设计上的实现差异",
+    "查一下 electron/electron 里 BrowserWindow 与 WebContentsView 的生命周期区别"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.deepwiki.com/mcp，免登录检索任意公开 GitHub 仓库的文档结构与源码问答"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "read_wiki_structure / read_wiki_contents",
+      "summary": "获取任意公开 GitHub 仓库的模块化 Wiki 目录与完整架构解析文档。"
+    },
+    {
+      "name": "ask_wiki_question",
+      "summary": "围绕目标开源仓库的实现原理、调用链或配置细节直接发起源码级问答。"
+    }
+  ],
+  "author": "Cognition",
+  "homepageUrl": "https://deepwiki.com",
+  "repositoryUrl": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "deepwiki",
+    "name": "DeepWiki",
+    "url": "https://mcp.deepwiki.com/mcp"
+  },
+  "packageIds": [
+    "deepwiki"
+  ],
+  "iconGlyph": "deepwiki",
+  "iconAccent": "#121417",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Remote MCP",
+      "prerequisiteNote": "Standard zero-auth remote MCP service. Connects directly to https://mcp.deepwiki.com/mcp once added so you can immediately query architecture and source docs for any public GitHub repository.",
+      "examplePrompts": [
+        "Use DeepWiki to inspect the core architecture and transport implementation of modelcontextprotocol/typescript-sdk",
+        "Compare how TanStack Query and SWR implement cache invalidation",
+        "Look up the lifecycle differences between BrowserWindow and WebContentsView in electron/electron"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.deepwiki.com/mcp for zero-auth wiki structure lookup and source Q&A across public GitHub repositories"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "read_wiki_structure / read_wiki_contents",
+          "summary": "Retrieve modular wiki outlines and full architecture documentation for any public GitHub repository."
+        },
+        {
+          "name": "ask_wiki_question",
+          "summary": "Ask source-grounded questions about implementation details, call chains, or configuration in a target open-source repository."
+        }
+      ]
+    }
+  }
+}

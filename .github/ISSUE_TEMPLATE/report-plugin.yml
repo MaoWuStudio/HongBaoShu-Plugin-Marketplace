@@ -1,0 +1,50 @@
+name: 举报市场插件
+description: 公开提交违规或质量问题。安全证据和私人信息请走私密渠道。
+title: "[举报] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **此处的内容将公开。** 请勿粘贴密钥、私人文件、个人信息或未公开的安全证据。
+        安全问题请使用 [私密安全报告](https://github.com/MaoWuStudio/HongBaoShu-Plugin-Marketplace/security/advisories/new)。如入口不可用，请勿公开敏感细节。
+        使用问题请优先联系插件作者。
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID
+    validations:
+      required: true
+  - type: input
+    id: plugin_name
+    attributes:
+      label: 插件名称
+  - type: input
+    id: version
+    attributes:
+      label: 已安装版本或提交
+      description: 未安装时可留空。不要上传本地路径。
+  - type: input
+    id: repository
+    attributes:
+      label: 公开来源
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 举报原因
+      options:
+        - 描述不符或未声明收费
+        - 空白、重复或垃圾投稿
+        - 广告或违规引流
+        - 冒充官方或侵权
+        - 违规内容或 AI 破甲
+        - 其他（仅公开信息）
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 请提供可公开核实的事实或链接。
+    validations:
+      required: true

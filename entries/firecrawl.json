@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "firecrawl",
+  "order": 4,
+  "name": "Firecrawl",
+  "summary": "Scrape JS-rendered pages into clean Markdown, map site URLs, and crawl documentation sites via Firecrawl MCP.",
+  "description": "Connect to Firecrawl's official remote MCP server (https://mcp.firecrawl.dev/v2/mcp-oauth) with browser OAuth sign-in to scrape dynamic websites into LLM-ready Markdown, discover site maps, and crawl multi-page docs.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Firecrawl 官方远程 MCP 端点（https://mcp.firecrawl.dev/v2/mcp-oauth）并引导通过浏览器完成 OAuth 授权。",
+  "examplePrompts": [
+    "用 Firecrawl 抓取这个产品官网和定价页并整理成结构化功能对比表",
+    "先用 firecrawl_map 列出这份文档站的所有子路径，再抓取核心 API 章节",
+    "批量爬取这组公开资料页面并提炼成干净的 Markdown 笔记"
+  ],
+  "includedItems": [
+    {
+      "label": "官方远程 MCP 服务",
+      "detail": "直连 https://mcp.firecrawl.dev/v2/mcp-oauth（OAuth 授权），支持动态网页抓取、站点地图与整站爬取"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "firecrawl_scrape",
+      "summary": "将复杂动态渲染网页转为干净 Markdown 或结构化内容，适配竞品调研与文档采集。"
+    },
+    {
+      "name": "firecrawl_map / firecrawl_crawl",
+      "summary": "快速枚举目标站点链接结构，并按深度与路径规则批量抓取多页内容。"
+    }
+  ],
+  "author": "Firecrawl",
+  "homepageUrl": "https://www.firecrawl.dev",
+  "repositoryUrl": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "firecrawl",
+    "name": "Firecrawl",
+    "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+  },
+  "packageIds": [
+    "firecrawl"
+  ],
+  "iconGlyph": "firecrawl",
+  "iconAccent": "#FF4D00",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Firecrawl remote MCP endpoint (https://mcp.firecrawl.dev/v2/mcp-oauth) and guides you through browser OAuth authorization.",
+      "examplePrompts": [
+        "Use Firecrawl to scrape this product homepage and pricing page into a structured feature comparison table",
+        "List all subpaths on this docs site with firecrawl_map first, then scrape the core API sections",
+        "Batch-crawl these public reference pages and distill them into clean Markdown notes"
+      ],
+      "includedItems": [
+        {
+          "label": "Official Remote MCP Service",
+          "detail": "Connects directly to https://mcp.firecrawl.dev/v2/mcp-oauth (OAuth) for dynamic page scraping, site mapping, and full-site crawling"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "firecrawl_scrape",
+          "summary": "Convert complex dynamically rendered pages into clean Markdown or structured data for competitive research and doc collection."
+        },
+        {
+          "name": "firecrawl_map / firecrawl_crawl",
+          "summary": "Quickly enumerate site link hierarchies and crawl multiple pages by depth and path rules."
+        }
+      ]
+    }
+  }
+}

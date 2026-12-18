@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "codegraph",
+  "order": 12,
+  "name": "CodeGraph",
+  "summary": "Local-first semantic code graph for AI agents: surgical source context, call paths, and blast-radius impact analysis.",
+  "description": "Local-first code knowledge graph MCP server (@colbymchenry/codegraph) powered by a native Rust parser and SQLite FTS5. Returns exact symbol source, cross-file call paths, and blast-radius impact analysis in one call—100% local with zero API keys.",
+  "category": "coding-dev-tools",
+  "featured": true,
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · Node.js",
+  "prerequisiteNote": "直接通过标准 stdio MCP 配置在本机按需拉起 npx -y @colbymchenry/codegraph@1.6.7 serve --mcp，需本机已安装 Node.js（首次启动会自动下载平台运行包）。使用前请在目标项目目录执行一次 codegraph init（或 npx @colbymchenry/codegraph init）生成本地 .codegraph/ 索引。",
+  "examplePrompts": [
+    "用 CodeGraph 梳理当前项目从请求入口到数据持久化的完整调用链",
+    "修改这个核心导出函数之前，先分析它的调用方和影响范围（blast radius）",
+    "帮我快速定位权限校验逻辑分布在哪几个模块，并展示关键源码实现"
+  ],
+  "includedItems": [
+    {
+      "label": "标准本地 MCP 服务",
+      "detail": "通过 npx 按需运行 @colbymchenry/codegraph serve --mcp，100% 本地索引并支持跨文件符号图谱查询"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "codegraph_explore",
+      "summary": "一次调用返回相关符号的精确源码、跨文件调用路径（含动态分发）及变更影响面分析，支持通过 projectPath 查询任意已建索引的项目。",
+      "example": "Input:  { query: \"AuthService loginUser session flow\", projectPath: \"/path/to/repo\" }\nOutput: 按文件分组的符号源码、调用关系图与影响面摘要"
+    }
+  ],
+  "author": "Colby McHenry",
+  "homepageUrl": "https://colbymchenry.github.io/codegraph/",
+  "repositoryUrl": "https://github.com/colbymchenry/codegraph",
+  "source": {
+    "kind": "mcp-stdio",
+    "serverKey": "codegraph",
+    "name": "CodeGraph",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@colbymchenry/codegraph@1.6.7",
+      "serve",
+      "--mcp"
+    ]
+  },
+  "packageIds": [
+    "codegraph"
+  ],
+  "iconGlyph": "codegraph",
+  "iconAccent": "#7A201A",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Node.js",
+      "prerequisiteNote": "Launches npx -y @colbymchenry/codegraph@1.6.7 serve --mcp locally on demand via standard stdio MCP (requires Node.js; downloads the platform binary on first run). Run codegraph init (or npx @colbymchenry/codegraph init) once in your target repository to build a local .codegraph/ index.",
+      "examplePrompts": [
+        "Use CodeGraph to trace the full call chain from request entry to persistence in this repository",
+        "Analyze callers and blast radius before modifying this core exported function",
+        "Locate which modules implement permission checks and show the key source definitions"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Local MCP Service",
+          "detail": "Runs @colbymchenry/codegraph serve --mcp on demand via npx for 100% local indexing and cross-file symbol graph queries"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "codegraph_explore",
+          "summary": "Returns exact symbol source, cross-file call paths (including dynamic dispatch), and blast-radius analysis in one call across any indexed projectPath.",
+          "example": "Input:  { query: \"AuthService loginUser session flow\", projectPath: \"/path/to/repo\" }\nOutput: Symbol source grouped by file, call graph relationships, and impact summary"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "playwright-mcp",
+  "order": 11,
+  "name": "Playwright",
+  "summary": "Official Microsoft Playwright MCP server for deterministic browser automation and E2E testing via accessibility snapshots.",
+  "description": "Microsoft's official Playwright MCP server (@playwright/mcp) enabling AI agents to navigate web pages, inspect structured accessibility snapshots, interact with forms, capture screenshots, and verify E2E flows locally without requiring vision models.",
+  "category": "coding-dev-tools",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "none",
+  "authBadge": "免登录 · Node.js",
+  "prerequisiteNote": "直接通过标准 stdio MCP 配置在本机按需拉起 npx -y @playwright/mcp@0.0.87，需本机已安装 Node.js（>= 20）。",
+  "examplePrompts": [
+    "用 Playwright 打开本地开发页，走一遍注册与登录表单流程并核对错误提示",
+    "读取当前页面的无障碍快照结构，帮我生成可复用的 Playwright E2E 回归测试",
+    "切换移动端视口检查这个导航栏和弹窗的点击交互是否正常并截图确认"
+  ],
+  "includedItems": [
+    {
+      "label": "标准本地 MCP 服务",
+      "detail": "通过 npx 按需运行 @playwright/mcp，基于结构化无障碍树执行确定性浏览器操作与回归验证"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "browser_navigate / browser_snapshot",
+      "summary": "打开目标页面并获取结构化无障碍快照，无需纯像素识别即可精准定位交互控件。"
+    },
+    {
+      "name": "browser_click / browser_take_screenshot",
+      "summary": "执行点击、输入、表单提交等端到端交互操作，并按需抓取页面截图留证。"
+    }
+  ],
+  "author": "Microsoft",
+  "homepageUrl": "https://playwright.dev",
+  "repositoryUrl": "https://github.com/microsoft/playwright-mcp",
+  "source": {
+    "kind": "mcp-stdio",
+    "serverKey": "playwright",
+    "name": "Playwright",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@0.0.87"
+    ]
+  },
+  "packageIds": [
+    "playwright-mcp"
+  ],
+  "iconGlyph": "playwright",
+  "iconAccent": "#2EAD33",
+  "i18n": {
+    "en-US": {
+      "authBadge": "No Sign-In · Node.js",
+      "prerequisiteNote": "Launches npx -y @playwright/mcp@0.0.87 locally on demand via standard stdio MCP. Requires Node.js (>= 20) installed on your machine.",
+      "examplePrompts": [
+        "Open the local dev page with Playwright, walk through the sign-up and sign-in forms, and verify validation messages",
+        "Read the accessibility tree snapshot of the current page and generate a reusable Playwright E2E regression test",
+        "Switch to a mobile viewport, verify click interactions on the navbar and modal, and capture screenshots"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Local MCP Service",
+          "detail": "Runs @playwright/mcp on demand via npx for deterministic browser automation and regression checks over structured accessibility trees"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "browser_navigate / browser_snapshot",
+          "summary": "Open target pages and inspect structured accessibility snapshots to target interactive controls without brittle pixel matching."
+        },
+        {
+          "name": "browser_click / browser_take_screenshot",
+          "summary": "Execute end-to-end clicks, text input, and form submissions, capturing verification screenshots on demand."
+        }
+      ]
+    }
+  }
+}

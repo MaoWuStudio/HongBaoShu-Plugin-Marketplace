@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "clickup",
+  "order": 40,
+  "name": "ClickUp",
+  "summary": "Connect to your ClickUp workspace to manage tasks, docs, time tracking, and team workflows.",
+  "description": "Connect to ClickUp's official remote MCP server (https://mcp.clickup.com/mcp) to search tasks and docs, create or update assignments, inspect workspace lists, and coordinate project delivery.",
+  "category": "productivity-collab",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 ClickUp 官方远程 MCP 端点并通过浏览器完成 ClickUp 账号 OAuth 授权。",
+  "examplePrompts": [
+    "查看我本周在 ClickUp 里即将到期的任务并按紧急程度排序",
+    "把这份上线清单拆解成 ClickUp 任务并挂到对应列表下",
+    "总结这个任务评论区里的最新决策并更新任务状态"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.clickup.com/mcp，读写 ClickUp 任务、文档、列表与评论"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Tasks & Lists Management",
+      "summary": "按空间、文件夹与列表检索任务，快速新建、分配负责人与更新状态。"
+    },
+    {
+      "name": "Docs & Comments Context",
+      "summary": "读取任务讨论与工作区文档，将协作上下文直接带入当前会话。"
+    }
+  ],
+  "author": "ClickUp",
+  "homepageUrl": "https://clickup.com",
+  "repositoryUrl": "https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "clickup",
+    "name": "ClickUp",
+    "url": "https://mcp.clickup.com/mcp"
+  },
+  "packageIds": [
+    "clickup"
+  ],
+  "iconGlyph": "clickup",
+  "iconAccent": "#7B68EE",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official ClickUp remote MCP endpoint and completes ClickUp account OAuth in your browser.",
+      "examplePrompts": [
+        "Check my ClickUp tasks due this week sorted by urgency",
+        "Break this launch checklist into ClickUp tasks under the corresponding list",
+        "Summarize the latest decisions in this task's comment thread and update its status"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.clickup.com/mcp to read and write ClickUp tasks, docs, lists, and comments"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Tasks & Lists Management",
+          "summary": "Search tasks across spaces, folders, and lists, and create, assign, or update task statuses."
+        },
+        {
+          "name": "Docs & Comments Context",
+          "summary": "Read task discussions and workspace docs to bring collaboration context straight into your session."
+        }
+      ]
+    }
+  }
+}

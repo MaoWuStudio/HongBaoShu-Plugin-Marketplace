@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "miro",
+  "order": 7,
+  "name": "Miro",
+  "summary": "Create diagrams, flowcharts, wireframes, and collaborate on Miro boards via the official Miro MCP server.",
+  "description": "Connect to Miro's official remote MCP server (https://mcp.miro.com/) to read board content, generate architecture diagrams and flowcharts, and organize sticky notes and product specs directly on your workspace boards.",
+  "category": "creative",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Miro 官方远程 MCP 端点并通过浏览器完成 Miro 账号 OAuth 授权。",
+  "examplePrompts": [
+    "根据当前仓库的服务模块关系，在我的 Miro 白板上画一张系统架构流程图",
+    "读取这块 Miro 头脑风暴白板里的便签并整理成结构化需求清单",
+    "在白板上按阶段排出一份新版本发布路线图与依赖关系"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://mcp.miro.com/，读写 Miro 白板、流程图、便签与结构化框架"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Board Read & Context",
+      "summary": "读取白板中的便签、框架、连线与文档结构，将讨论沉淀转化为代码或方案。"
+    },
+    {
+      "name": "Diagram & Sticky Generation",
+      "summary": "直接在白板上生成架构图、用户旅程流程图与分组便签卡片。"
+    }
+  ],
+  "author": "Miro",
+  "homepageUrl": "https://miro.com",
+  "repositoryUrl": "https://developers.miro.com/docs/miro-mcp",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "miro",
+    "name": "Miro",
+    "url": "https://mcp.miro.com/"
+  },
+  "packageIds": [
+    "miro"
+  ],
+  "iconGlyph": "miro",
+  "iconAccent": "#FFD02F",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Miro remote MCP endpoint and completes Miro account OAuth in your browser.",
+      "examplePrompts": [
+        "Draw a system architecture flowchart on my Miro board based on the service module relationships in this repository",
+        "Read the sticky notes on this Miro brainstorming board and organize them into a structured requirements list",
+        "Lay out a phased release roadmap and dependency map on the Miro board"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://mcp.miro.com/ to read and write Miro boards, diagrams, sticky notes, and frames"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Board Read & Context",
+          "summary": "Read sticky notes, frames, connectors, and docs on a board to turn workshop outcomes into specs or code."
+        },
+        {
+          "name": "Diagram & Sticky Generation",
+          "summary": "Generate architecture diagrams, user-journey flows, and grouped sticky-note cards directly on a board."
+        }
+      ]
+    }
+  }
+}

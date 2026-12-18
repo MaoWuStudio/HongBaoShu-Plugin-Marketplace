@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "netlify",
+  "order": 27,
+  "name": "Netlify",
+  "summary": "Build and deploy on Netlify: functions, edge functions, blobs, database, forms, and site management.",
+  "description": "Connect to Netlify's official remote MCP server (https://netlify-mcp.netlify.app/mcp) to create projects, manage deployments, inspect build logs, configure environment variables, and troubleshoot serverless or edge functions.",
+  "category": "cloud-hosting",
+  "capabilities": [
+    "MCP"
+  ],
+  "authMode": "oauth",
+  "authBadge": "OAuth 登录",
+  "prerequisiteNote": "点击添加将连接 Netlify 官方远程 MCP 端点并通过浏览器完成 Netlify 账号 OAuth 授权。",
+  "examplePrompts": [
+    "列出我 Netlify 账号下的站点并查看最近一次构建失败的日志",
+    "帮我检查这个站点的环境变量和重定向规则配置",
+    "创建一个新的 Netlify Edge Function 并核对路由匹配规则"
+  ],
+  "includedItems": [
+    {
+      "label": "标准远程 MCP 服务",
+      "detail": "直连 https://netlify-mcp.netlify.app/mcp，管理站点、部署、环境变量与函数日志"
+    }
+  ],
+  "highlightedTools": [
+    {
+      "name": "Sites & Deployments",
+      "summary": "查询站点列表、触发或检查部署状态与详细构建输出日志。"
+    },
+    {
+      "name": "Env Vars & Edge Functions",
+      "summary": "查看与核对项目环境变量、表单、域名及边缘函数配置。"
+    }
+  ],
+  "author": "Netlify",
+  "homepageUrl": "https://www.netlify.com",
+  "repositoryUrl": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/",
+  "source": {
+    "kind": "mcp-http",
+    "serverKey": "netlify",
+    "name": "Netlify",
+    "url": "https://netlify-mcp.netlify.app/mcp"
+  },
+  "packageIds": [
+    "netlify"
+  ],
+  "iconGlyph": "netlify",
+  "iconAccent": "#00C7B7",
+  "i18n": {
+    "en-US": {
+      "authBadge": "OAuth Sign-In",
+      "prerequisiteNote": "Adding this connects to the official Netlify remote MCP endpoint and completes Netlify account OAuth in your browser.",
+      "examplePrompts": [
+        "List sites in my Netlify account and inspect logs from the latest failed build",
+        "Check environment variables and redirect rules configured for this site",
+        "Create a new Netlify Edge Function and verify its route matching rules"
+      ],
+      "includedItems": [
+        {
+          "label": "Standard Remote MCP Service",
+          "detail": "Connects directly to https://netlify-mcp.netlify.app/mcp to manage sites, deploys, env vars, and function logs"
+        }
+      ],
+      "highlightedTools": [
+        {
+          "name": "Sites & Deployments",
+          "summary": "List sites and trigger or inspect deploy statuses and detailed build output logs."
+        },
+        {
+          "name": "Env Vars & Edge Functions",
+          "summary": "Inspect and verify project environment variables, forms, custom domains, and edge functions."
+        }
+      ]
+    }
+  }
+}
