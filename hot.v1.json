@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T21:03:21.065Z",
+  "entries": [
+    {
+      "id": "superpowers",
+      "repository": "obra/superpowers",
+      "score": 98.57
+    },
+    {
+      "id": "anthropic-skills",
+      "repository": "anthropics/skills",
+      "score": 98.13
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "repository": "chromedevtools/chrome-devtools-mcp",
+      "score": 96.71
+    },
+    {
+      "id": "context7",
+      "repository": "upstash/context7",
+      "score": 96.63
+    },
+    {
+      "id": "github",
+      "repository": "github/github-mcp-server",
+      "score": 96.13
+    },
+    {
+      "id": "codegraph",
+      "repository": "colbymchenry/codegraph",
+      "score": 96.07
+    },
+    {
+      "id": "playwright-mcp",
+      "repository": "microsoft/playwright-mcp",
+      "score": 96
+    },
+    {
+      "id": "modern-web-guidance",
+      "repository": "googlechrome/modern-web-guidance",
+      "score": 94.39
+    },
+    {
+      "id": "android-skills",
+      "repository": "android/skills",
+      "score": 92.56
+    },
+    {
+      "id": "firecrawl",
+      "repository": "firecrawl/firecrawl-mcp-server",
+      "score": 92.42
+    },
+    {
+      "id": "gemini-api",
+      "repository": "google-gemini/gemini-skills",
+      "score": 91.5
+    },
+    {
+      "id": "exa",
+      "repository": "exa-labs/exa-mcp-server",
+      "score": 89.52
+    },
+    {
+      "id": "cloudflare",
+      "repository": "cloudflare/skills",
+      "score": 89.23
+    },
+    {
+      "id": "supabase",
+      "repository": "supabase/agent-skills",
+      "score": 88.47
+    },
+    {
+      "id": "stripe",
+      "repository": "stripe/ai",
+      "score": 87.71
+    },
+    {
+      "id": "figma",
+      "repository": "figma/mcp-server-guide",
+      "score": 87.62
+    },
+    {
+      "id": "microsoft-learn",
+      "repository": "microsoftdocs/mcp",
+      "score": 86.87
+    },
+    {
+      "id": "firebase",
+      "repository": "firebase/agent-skills",
+      "score": 80.61
+    },
+    {
+      "id": "notion",
+      "repository": "makenotion/claude-code-notion-plugin",
+      "score": 79.54
+    },
+    {
+      "id": "vercel",
+      "repository": "vercel/vercel-plugin",
+      "score": 78.54
+    },
+    {
+      "id": "excalidraw",
+      "repository": "excalidraw/excalidraw-mcp",
+      "score": 67.35
+    },
+    {
+      "id": "android-cli",
+      "repository": "android/android-cli-plugin",
+      "score": 58.41
+    },
+    {
+      "id": "sentry",
+      "repository": "getsentry/plugin-claude",
+      "score": 54.91
+    }
+  ]
+}
